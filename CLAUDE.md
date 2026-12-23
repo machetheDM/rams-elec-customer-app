@@ -1,0 +1,109 @@
+# CLAUDE.md — Rams @Elec customer app
+
+Read this before changing anything. **Update it in the same commit as the change**: it is the only thing that
+survives between sessions. If something here is stale, fix it; do not append a correction.
+
+## What this is
+
+A phone app for customers of Rams @Elec (Pty) Ltd, a real electrical and refrigeration company in Gauteng and
+Limpopo. **Version 1 does one thing: pay the call-out fee from a link sent by SMS.** Accounts, job tracking, chat
+and notifications are later phases. Propose them; do not build them unasked.
+
+Two audiences: the company decides **what** is built; recruiters influence **how** (evidence over claims). When
+they conflict, the company wins, and we write that down.
+
+Say "the owner" (the engineer) and "the client" (the company's director). Do not guess titles or pronouns.
+
+## Honesty over impressiveness
+
+- No invented fees, prices, response times, ratings, reviews or customer counts.
+- Tag claims **WIRED**, **CONFIGURED**, **DOCS ONLY** or **PLANNED**. WIRED and CONFIGURED name a file that
+  proves it (ALL-1).
+- Rules are never called AI. Designed is never called deployed.
+- The fee's terms are the client's words. We leave a placeholder that blocks a release; we do not write them.
+
+## The repositories
+
+| Repository | Role |
+|---|---|
+| `rams-elec-manager-app` (private) | System of record, production, real data. **Owns the contract**: `docs/integration/customer-app.md` |
+| `rams-elec-intelligence-platform-deployment` (public) | Website. Source of the brand and company facts |
+| this one (**public**, decision 0005) | The customer app. Knows only the contract, never the Manager's tables |
+| a private deployment repository (**PLANNED**) | Release settings only, made just before the first release. No copy of the code |
+
+Order of any change: contract, then API, then app.
+
+## This repository is public: what never goes in it
+
+Git history is public too, and deleting a file later does not take it back. Read the diff before each push.
+
+- Any key, password, token, certificate or `.env` file, **test keys included**. `.env.example` has names only.
+- Production state: outages, server addresses, hosting account, backups.
+- The client's bank, contracts or anything they told us in confidence. Any real customer, job or invoice.
+- File names, code or weak points of the private Manager app.
+
+All of that goes in the Manager repository, `docs/integration/customer-app-private-notes.md`.
+
+## Rules that must not break
+
+1. Only the server says "paid". The return from the gateway proves nothing.
+2. The amount is never sent by the app. It is shown, not calculated. It is a string.
+3. No key in the app. Anything in an app is public.
+4. The gateway opens in the system browser sheet, never in a web view or frame.
+5. On a 5xx or no answer: show the phone number, and never say whether a payment went through.
+6. Nothing personal is stored on the phone.
+7. No sign-in is needed to pay.
+8. Never link to a store listing that is not live.
+
+## What an assistant may not do here
+
+Merge or push to `main`; touch production, DNS, Cloudflare or AWS; handle a live key, real card or real
+customer's details; create merchant, store or Expo accounts; send a real SMS, email or payment request.
+Demo data is obviously invented: `+27000000NNN`, `@example.com`, "Sample Street".
+
+## Company facts and brand
+
+Mirror these in **one constants module each**, with a comment naming the source.
+
+- Phone +27 71 101 8493, email ramsatelec@gmail.com. **Never** `info@ramsatelec.co.za`: it receives nothing.
+- Hours, areas and services: website repository, `frontend/src/lib/company.ts` and `services.ts`. On 23 December
+  2026 those were on branch `feat/public-site-redesign`, **not on `main`**.
+- Logo: `frontend/public/brand/re-logo.svg`, same branch. Never draw a substitute.
+- Gold `#FFC529` on dark grounds only. Ground `#12131B`, cards `#222736`, secondary text `#A5AEBE`. Red
+  `#E31B38` for the logo and danger only. Fonts: Inter and Archivo, self-hosted.
+- The staff app is `za.co.ramsatelec.app`. This one must be different: proposed `za.co.ramsatelec.customer`.
+
+## Silent-failure log
+
+Things that looked fine and were not. Add to it.
+
+| Date | What | Lesson |
+|---|---|---|
+| 2026-12-23 | The first drafts here passed the secret scan and still held private facts about production | A scanner finds keys, not confidences. Read the diff |
+| 2026-12-23 | In the Manager app, any payment on a proforma rejects the job's other proformas | A call-out fee needs its own proforma, and that rule needs an exception (decision 0004) |
+| 2026-12-23 | A webhook that answers 404 when payments are "off" would lose money already in flight | The switch stops new payments, not confirmations |
+
+## Checks
+
+```bash
+node --test scripts/*.test.mjs
+node scripts/check-docs.mjs
+gitleaks git --no-banner --redact .
+```
+
+CI (`.github/workflows/ci.yml`) runs the same three on every pull request and every `claude/` branch. There is no lint, type-check, app test
+or dependency scan yet, **because there is no app**. They arrive in the commit that adds `package.json`, and CI
+fails if `package.json` appears without them. No scheduled jobs without asking.
+
+## State, 23 December 2026
+
+Phase 0 is written: decisions 0001–0004 (PROPOSED) and 0005 (the owner's choice), threat model, controls, POPIA note, and the draft
+contract on branch `claude/customer-app-contract` in the Manager repository. **No app code.**
+
+## Still open
+
+- The six questions in `docs/open-questions.md`. Phase 1 waits for them.
+- Production readiness: see the private notes. Nothing here can go live until that is settled.
+- Gateway: Peach recommended (0002). Items marked **(s)** there are search extracts, not read at the source.
+- CI has not run on GitHub yet.
+- DSO-2: each scan must be shown failing on a planted problem **on GitHub**. So far shown locally only.

@@ -1,0 +1,80 @@
+# Threat model: paying the call-out fee
+
+**Version 1, 23 December 2026, written before any app code (rule ALL-2).** Every control below is
+**PLANNED**. Notes about the live system are kept in the private Manager repository. Review it when the gateway is chosen, before the first deploy,
+and after any change to the contract.
+
+## What we protect
+
+1. **Customers' money.** Nobody pays a criminal thinking it is us, and nobody pays twice.
+2. **The company's money.** Nothing shows as paid unless the gateway holds the money.
+3. **Customers' personal information**, under POPIA.
+4. **The company's name.** A fake payment SMS in its name costs trust even if no system was touched.
+
+## Who would attack, realistically
+
+| Who | Wants | Skill |
+|---|---|---|
+| **SMS fraudster** | To send a look-alike message and collect money or card details | Low. **The most likely by far** |
+| **Dishonest payer** | The work without paying: a fake "paid" screen or a changed amount | Low |
+| **Opportunist with a forwarded link or found phone** | Someone's details | Low |
+| **Bot** | To guess tokens, test stolen cards, or run up SMS costs | Medium |
+| **Insider or stolen staff phone** | To send requests, hide a payment, or redirect money | Medium |
+| **Someone with a stolen gateway or server key** | Refunds, payouts, false confirmations | Medium, highest damage |
+
+## Where trust changes hands
+
+```
+Customer's phone ──(1)── Manager API ──(3)── database
+       │                     │
+      (2)                   (4)
+       └────── Gateway ──────┘        Staff app ──(5)── Manager API
+```
+
+(1) and (2) are fully untrusted. (4) is trusted only after a signature **and** a lookup. (5) is a signed-in
+person, limited by role.
+
+## Threats and answers
+
+| # | Threat | Answer | Left over |
+|---|---|---|---|
+| T1 | **Look-alike SMS**: "Rams @Elec: pay your call-out fee" with a criminal's link | Staff say on the call that a link is coming, how much, and that it starts `api.ramsatelec.co.za`. The SMS names the exact amount. The page always shows the phone number. We never ask for card details by phone or SMS | **High.** No code stops someone else sending an SMS. The spoken warning is the main defence, so staff must do it |
+| T2 | A look-alike **app** in the stores | Publish under the company's name. Report copies to the stores | Medium |
+| T3 | **Token guessing** | 192 random bits, as the Manager app's other customer links already use, a rate limit, and the same 404 for "wrong" and "off" | Very low |
+| T4 | **Link forwarded, photographed or read from a lost phone** | It shows an amount and no name, number or address. It expires, and staff can cancel it. The worst a holder can do is pay | Low |
+| T5 | **Token leaks** through logs, previews or the gateway's page | Header instead of address on API calls, `no-referrer`, `no-store`. Request logging must drop the query string of `/pay` | Low. The gateway sees the return address, token included |
+| T6 | **Forged "paid" notification** | Signature over raw bytes in constant time, then our server asks the gateway itself | Very low without the key |
+| T7 | **Replayed notification** | Unique index on the gateway's event id; a second one records nothing | Very low |
+| T8 | **Amount tampering** | The amount is never accepted from outside. The confirmed amount, currency and reference must equal ours | Very low |
+| T9 | **Fake success**: a screenshot, or opening the return address by hand | Returning proves nothing. Technicians check the staff app, **never the customer's phone** | Medium: depends on people |
+| T10 | **Test payment accepted as real** | Live or test mode is part of the match. Production refuses to start with a test key or the fake gateway | Low |
+| T11 | **Paid twice**: two checkouts, or cash as well | A warning before a second try. The second payment is kept and flagged for refund, never dropped | Low |
+| T12 | **Paid but never confirmed**: our server was down | The gateway retries, and our own hourly check asks about every open checkout for 3 days | Low. An outage longer than 3 days needs a person to compare with the gateway's list |
+| T13 | **Card testing** with stolen cards | A checkout needs a valid token; 10 per request; the gateway's own fraud checks | Low |
+| T14 | **SMS pumping** | Only signed-in staff can send. A cap on resends | Low |
+| T15 | **Stolen staff phone** | The staff app holds no gateway key. A password reset ends sessions, as the Manager app already does. Amount ceiling. Refunds are not possible from the app | Medium: they could send requests, but the money still reaches the company |
+| T16 | **Stolen gateway key** | Only in the server's `.env`, typed by the owner. Never in a repository or an app. Two-factor sign-in on the gateway account. Know how to replace the key before going live | Medium, **highest damage** |
+| T17 | **Payout account changed** at the gateway | Only the client holds that login, with two-factor. Changes alert the client's own email | Medium |
+| T18 | **Poisoned dependency** in the app | Lock file, few packages, dependency and secret scans that block (DSO-2), actions pinned by commit (DSO-3) | Medium |
+| T19 | **Refund fraud**: "I paid twice", or a refund to another account | Refund only through the gateway, to the original card or account, by one named person | Low |
+
+## Refunds and disputes: who does what
+
+PLANNED, for the client to confirm.
+
+| Step | Who |
+|---|---|
+| Customer asks for a refund by phone and quotes PAY-… | Staff note it on the request |
+| Decide, using the client's refund wording | The client |
+| Make it in the gateway's dashboard, to the original card or account | The client, or one named person |
+| Close the case in the Manager app with a note | An admin |
+| A card dispute reaches the gateway | The client answers. The request's history (sent, opened, terms version shown, confirmed) is the evidence |
+
+## Before anything goes live
+
+- [ ] A forged, a replayed and a wrong-amount notification are each shown to be refused, on a running copy
+- [ ] A payment made while the server is stopped is picked up when it returns
+- [ ] Two confirmations at the same moment record one payment
+- [ ] The owner has replaced the gateway key once, as practice
+- [ ] Staff have the words for T1 and the rule for T9
+- [ ] The client's terms are in place; the build refuses to go out without them
