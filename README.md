@@ -3,12 +3,13 @@
 A customer who phones Rams @Elec for a repair gets a link by SMS, taps it, sees what the call-out fee covers,
 and pays. The office sees the payment without checking a bank statement.
 
-**Status, 23 December 2026: PLANNED.** This repository holds decisions and security design. There is no app
-yet, and nothing here takes money.
+**Status, 23 December 2026.** The app itself is PLANNED: this repository holds decisions and security design.
+The server side is built and tested with a fake gateway, in a private repository. It is not deployed. Nothing
+here takes money.
 
 | Read | For |
 |---|---|
-| [docs/open-questions.md](docs/open-questions.md) | What the owner must decide next |
+| [docs/open-questions.md](docs/open-questions.md) | What was decided, and what is still open |
 | [docs/decisions/](docs/decisions/) | The five main choices, with the alternatives |
 | [docs/threat-model.md](docs/threat-model.md) | Who would attack this, and the answer to each |
 | [docs/security-controls.md](docs/security-controls.md) | OWASP MASVS, and who is responsible for each layer |

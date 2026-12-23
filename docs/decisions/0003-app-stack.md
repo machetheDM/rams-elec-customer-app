@@ -1,6 +1,6 @@
 # 0003. Build the app with Expo (React Native, TypeScript)
 
-**Status:** PROPOSED, 23 December 2026. The owner confirms (question 5). Rule ARC-1.
+**Status:** ACCEPTED by the owner, 23 December 2026. Rule ARC-1.
 
 ## Recommendation: Expo
 

@@ -1,6 +1,7 @@
 # 0002. Payment gateway: Peach Payments recommended, the client chooses
 
-**Status:** PROPOSED, 23 December 2026. The client decides (question 2). Rule ARC-1.
+**Status:** ACCEPTED by the owner as the plan, 23 December 2026: build against a fake gateway first, then
+Peach. The client still opens the account and can choose another provider. Rule ARC-1.
 
 > **How far to trust the figures.** Read at the providers' own pages on 23 December 2026, except items
 > marked **(s)**, which are search extracts. Every fee is "as published on 23 December 2026, confirm

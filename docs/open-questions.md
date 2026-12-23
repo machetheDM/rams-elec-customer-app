@@ -1,14 +1,14 @@
-# Questions for the owner: end of Phase 0
+# Questions for the owner and the client
 
-23 December 2026. No app code is written until these are answered. Write each answer and its date here.
+Asked at the end of Phase 0, 23 December 2026. Write each answer and its date here.
 
 | # | Question | Recommendation | Answer |
 |---|---|---|---|
-| 1 | **Link:** web page plus app, or app only? | Both ([0001](decisions/0001-what-the-link-opens.md)) | |
-| 2 | **Gateway:** which one? The client signs up in the company's name | Peach Payments, after one call to the company's own bank ([0002](decisions/0002-payment-gateway.md)) | |
-| 3 | **Fee:** per job, or a standard amount? What does it cover? Refundable, or credited to the job? The client writes the exact wording | Per job, on its own proforma ([0004](decisions/0004-request-tied-to-its-own-proforma.md)) | |
+| 1 | **Link:** web page plus app, or app only? | Both ([0001](decisions/0001-what-the-link-opens.md)) | **Both.** Owner, 23 December 2026 |
+| 2 | **Gateway:** which one? The client signs up in the company's name | Peach Payments, after one call to the company's own bank ([0002](decisions/0002-payment-gateway.md)) | **Peach planned, a fake one first.** Owner, 23 December 2026. The client still signs up |
+| 3 | **Fee:** per job, or a standard amount? What does it cover? Refundable, or credited to the job? The client writes the exact wording | Per job, on its own proforma ([0004](decisions/0004-request-tied-to-its-own-proforma.md)) | **Per job, on its own proforma.** Owner, 23 December 2026. **Still open:** the client's wording, and the most a link may ask for |
 | 4 | **Store accounts:** will the company own them? Does it have a D-U-N-S number? | Yes, the company. Apply for the number now | |
-| 5 | **Stack:** Expo? | Yes ([0003](decisions/0003-app-stack.md)) | |
+| 5 | **Stack:** Expo? | Yes ([0003](decisions/0003-app-stack.md)) | **Yes.** Owner, 23 December 2026 |
 | 6 | **Production:** is the hosting ready to take payments? | Settle it before any release. Details are in the private Manager repository | |
 
 ## Store accounts: what is known

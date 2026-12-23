@@ -1,6 +1,6 @@
 # 0001. The link opens the app if installed, and a web page if not
 
-**Status:** PROPOSED, 23 December 2026. The owner decides (question 1). Rule ARC-1.
+**Status:** ACCEPTED by the owner, 23 December 2026. Rule ARC-1.
 
 ## The question
 

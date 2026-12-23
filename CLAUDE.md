@@ -81,6 +81,7 @@ Things that looked fine and were not. Add to it.
 |---|---|---|
 | 2026-12-23 | The first drafts here passed the secret scan and still held private facts about production | A scanner finds keys, not confidences. Read the diff |
 | 2026-12-23 | In the Manager app, any payment on a proforma rejects the job's other proformas | A call-out fee needs its own proforma, and that rule needs an exception (decision 0004) |
+| 2026-12-23 | 546 unit tests passed on a webhook that would have refused every real notification: the web framework had already read the body | Test a webhook over real HTTP, with the content type the gateway really sends |
 | 2026-12-23 | A webhook that answers 404 when payments are "off" would lose money already in flight | The switch stops new payments, not confirmations |
 
 ## Checks
@@ -97,12 +98,13 @@ fails if `package.json` appears without them. No scheduled jobs without asking.
 
 ## State, 23 December 2026
 
-Phase 0 is written: decisions 0001–0004 (PROPOSED) and 0005 (the owner's choice), threat model, controls, POPIA note, and the draft
-contract on branch `claude/customer-app-contract` in the Manager repository. **No app code.**
+Decisions 0001–0005 are accepted by the owner. **Phase 1, the server side, is built** in the Manager repository (private) with a
+fake gateway: contract version 1, endpoints, web page and staff screens. It is not deployed and has not been run against a real
+gateway. **No app code here yet.** Next is Phase 2: the Expo app, in this repository, against that contract.
 
 ## Still open
 
-- The six questions in `docs/open-questions.md`. Phase 1 waits for them.
+- From the client: the gateway account, the fee's wording and the largest amount, and the store accounts (`docs/open-questions.md`).
 - Production readiness: see the private notes. Nothing here can go live until that is settled.
 - Gateway: Peach recommended (0002). Items marked **(s)** there are search extracts, not read at the source.
 - CI first passed on GitHub on 23 December 2026. DSO-2: each scan must also be shown failing on a planted problem **on GitHub**. So far shown locally only.

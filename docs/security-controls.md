@@ -27,7 +27,7 @@ Target: the L1 testing profile. Group names are from MASVS version 2.
 | App stores and Expo builds | Apple, Google, Expo | Theirs; signing keys in the owner's accounts | Their consoles | The owner keeps the Android upload key safe |
 | Gateway: card details, payment page | The gateway | The gateway | The gateway | The gateway |
 | Cloudflare: domain, tunnel | Cloudflare | TLS to the visitor | Cloudflare | The owner holds the account |
-| Manager API and its payment code | Manager repository | TLS via the tunnel | Payment audit rows (PLANNED) | Git |
+| Manager API and its payment code | Manager repository | TLS via the tunnel | Payment audit rows (built, not deployed) | Git |
 | Server and PostgreSQL | The owner | Manager repository (private) | Manager repository (private) | Manager repository (private) |
 | Merchant account, refunds, payout details | The client | — | Gateway dashboard | — |
 

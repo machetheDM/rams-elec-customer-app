@@ -1,6 +1,6 @@
 # 0004. Each payment request has its own call-out proforma
 
-**Status:** PROPOSED, 23 December 2026. The owner decides (question 3). Rule ARC-1.
+**Status:** ACCEPTED by the owner, 23 December 2026. Rule ARC-1.
 
 ## The question
 
