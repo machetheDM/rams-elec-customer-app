@@ -105,5 +105,4 @@ contract on branch `claude/customer-app-contract` in the Manager repository. **N
 - The six questions in `docs/open-questions.md`. Phase 1 waits for them.
 - Production readiness: see the private notes. Nothing here can go live until that is settled.
 - Gateway: Peach recommended (0002). Items marked **(s)** there are search extracts, not read at the source.
-- CI has not run on GitHub yet.
-- DSO-2: each scan must be shown failing on a planted problem **on GitHub**. So far shown locally only.
+- CI first passed on GitHub on 23 December 2026. DSO-2: each scan must also be shown failing on a planted problem **on GitHub**. So far shown locally only.
