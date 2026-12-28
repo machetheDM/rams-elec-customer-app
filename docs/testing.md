@@ -19,6 +19,13 @@ node --test scripts/*.test.mjs && node scripts/check-docs.mjs
 | Waiting for the server's word | `__tests__/poll.test.ts` |
 | Every text colour pair at 4.5:1 or more | `__tests__/contrast.test.ts` |
 
+## On a phone, today, with Expo Go
+
+No Expo account is needed. On a computer with Node 22.13 or later: `npm ci`, then `npx expo start`, and scan the
+QR code with the Expo Go app on a phone on the same Wi-Fi. The start screen shows **Try the demo** in this kind of
+build: every payment screen with invented data, no server, no charge (`src/demo/demoDeps.ts`). A store build has
+no such button, and its `/demo` address goes home. Payment links opening the app need a real build (decision 0001).
+
 ## Against a real Manager API (by hand)
 
 `__tests__/contract.live.test.tsx` runs the app's own code against the Manager API in Development, with its

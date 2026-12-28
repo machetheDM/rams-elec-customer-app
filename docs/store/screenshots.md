@@ -8,8 +8,8 @@ emulator.
 
 1. Install a **preview** build on an emulator or phone (`release-checklist.md`, step 4), or run a development
    build with `npx expo start`.
-2. Open `ramselec-customer://demo` (development builds only; a release sends it home). Each line opens one
-   screen with invented data. Nothing there contacts a server, a gateway or a phone (`src/demo/demoDeps.ts`,
+2. Press **Try the demo** on the start screen (development builds and Expo Go only; a release has no button,
+   and its `/demo` address goes home). Each line opens one screen with invented data. Nothing there contacts a server, a gateway or a phone (`src/demo/demoDeps.ts`,
    tested in `__tests__/demo.test.tsx`).
 3. Take the shots below. Keep the status bar clean (full battery, no notifications).
 
