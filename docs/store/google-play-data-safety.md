@@ -19,6 +19,8 @@ each answer there.
 | Personal info → **Email address** (again) | **Collected** if typed into the call-out form; optional | `src/lib/enquiryApi.ts` |
 | Personal info → **Address** | Suburb or town typed into the call-out form. **Owner to check** whether Google counts a suburb as "Address" or "Approximate location" (it is typed, not measured) | `src/lib/enquiryApi.ts` |
 | App activity → **Other user-generated content** | What is wrong, typed into the call-out form | `src/lib/enquiryApi.ts` |
+| Personal info → **User IDs** | **Owner to check.** Signing in links the app to the customer record by the phone number already declared above; no other identifier is made | `src/lib/accountApi.ts` |
+| Account creation | **No account is created in the app**: customers already on file sign in with a code. In the form, answer the account-deletion question with the phone and email route | decision 0008 |
 | Location (measured), Contacts, Photos, Files, Device IDs, Crash logs | **Not collected** | The Android manifest asks for the internet only (checked with `npx expo prebuild`, `docs/testing.md`) |
 
 Shared with third parties: the payment itself is processed by the gateway, which the customer uses directly on

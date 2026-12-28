@@ -89,6 +89,25 @@ Manager repository; this is what changes with the app.
 | T20 | Never claims a request was sent unless the server answered 201 or 200; on no answer, says it cannot tell and that sending again is safe (same key) | WIRED: `src/components/RequestScreen.tsx`, `__tests__/RequestScreen.test.tsx` |
 | T22 | The form's state lives in the screen only | WIRED: `src/components/RequestScreen.tsx` |
 
+## Customer accounts (decision 0008, 28 December 2026)
+
+| # | Threat | Answer | Left over |
+|---|---|---|---|
+| T23 | **SMS pumping**: bots ask for codes to run up SMS costs | Codes go only to numbers on file. One a minute and five a day per number, five requests per visitor per 10 minutes, and an hourly cap across everyone | Low: the hourly cap is the most it can cost |
+| T24 | **Finding out who is a customer** by asking for codes | The same answer for every number, the SMS sent after the answer, one refusal message for everything | Very low |
+| T25 | **Guessing a code** | Six digits, five tries per code, ten minutes, one use, ten sign-in tries per visitor per 10 minutes. Guesses sent together each count | Very low: five in a million per code |
+| T26 | **A recycled number**: the network gives a former customer's number to someone new | Staff block the customer, which ends every session. The SMS goes only to the number on the record | **Medium** until staff have a screen for it (PLANNED) and update numbers they learn have changed |
+| T27 | **"Read me the code"**: a caller pretends to be the company | The SMS and the screen both say the company never asks for it | Medium: depends on people |
+| T28 | **Stolen or shared phone**, still signed in | The session ends after 30 days unused. Staff can sign a customer out everywhere. What it shows is the customer's own documents | Medium for an unlocked phone |
+| T29 | **Session token stolen** from the phone or the database | On the phone: secure storage, this device only, while unlocked. On the server: only a hash is stored. Never in a log | Low |
+| T30 | **A customer session used as staff**, or the reverse | Different header and table; tests over HTTP check both directions | Very low |
+
+| Threat | What the app does | Status |
+|---|---|---|
+| T24 | The code screen says "If that number is on our records…", whatever the answer | WIRED: `src/components/AccountScreen.tsx` |
+| T27 | "We will never phone or message you to ask for this code" on the code screen | WIRED: `src/components/AccountScreen.tsx` |
+| T28, T29 | The token alone is kept, in secure storage (`WHEN_UNLOCKED_THIS_DEVICE_ONLY`); a 401 forgets it; signing out tells the server and forgets it | WIRED: `src/lib/secureSession.ts`, `__tests__/secureSession.test.ts`, `__tests__/AccountScreen.test.tsx` |
+
 ## Refunds and disputes: who does what
 
 PLANNED, for the client to confirm.

@@ -13,8 +13,11 @@ Personal Information Act (POPIA).
 
 ## What the app does with information
 
-- **On your phone, the app keeps nothing about you.** It has no account and no sign-in. What you type into the
-  call-out form is forgotten when you leave the screen. The link's code is kept
+- **On your phone, the app keeps nothing about you**, except, if you sign in, a random sign-in key in your phone's
+  secure storage. It is deleted when you sign out. What you type into the call-out form is forgotten when you
+  leave the screen.
+- **Signing in is optional** and only for customers already on our records. You type the phone number we have
+  for you, we send a code to it by SMS, and you type the code. Paying from a link never needs it. The link's code is kept
   in the phone's memory only while the payment screen is open.
 - **It asks for no permissions** other than the internet. No location, contacts, camera, photos or files.
 - **It has no advertising, analytics or tracking**, and no advertising identifier.
@@ -40,6 +43,7 @@ Personal Information Act (POPIA).
 | The fee, its reference, the date, and whether and when it was paid | Proof of payment and our accounts | **[client]**, at least as long as tax law requires |
 | Which version of the fee's wording you were shown, and when | To answer a question or dispute about the fee | With the payment record |
 | What you typed when you requested a call-out, and which consent wording you agreed to | To contact you about the request | **[client]** for requests that do not become work |
+| When you signed in to the app, and on which kind of phone (Android or iPhone) | To keep your account safe and let you see your documents | Sign-ins end after 30 days unused; the record of them **[client]** |
 
 Our systems also see your internet address when the app contacts them, to limit misuse. It is used for a few
 minutes and is not stored by the payment system.

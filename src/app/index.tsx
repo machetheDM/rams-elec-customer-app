@@ -18,6 +18,7 @@ export default function Home() {
       showDemo={demoEnabled(typeof __DEV__ !== "undefined" && __DEV__)}
       onDemo={() => router.push("/demo")}
       onRequest={() => router.push("/request")}
+      onAccount={() => router.push("/account")}
     />
   );
 }
@@ -26,7 +27,17 @@ export default function Home() {
  * `showDemo` is true only in development and Expo Go builds. A store build never shows the demo
  * button, and its /demo address sends people home (src/app/demo.tsx).
  */
-export function HomeScreen({ showDemo, onDemo, onRequest }: { showDemo: boolean; onDemo: () => void; onRequest: () => void }) {
+export function HomeScreen({
+  showDemo,
+  onDemo,
+  onRequest,
+  onAccount,
+}: {
+  showDemo: boolean;
+  onDemo: () => void;
+  onRequest: () => void;
+  onAccount: () => void;
+}) {
   return (
     <SafeAreaView style={home.safe} edges={["top", "bottom"]}>
       <ScrollView contentContainerStyle={home.content}>
@@ -59,6 +70,14 @@ export function HomeScreen({ showDemo, onDemo, onRequest }: { showDemo: boolean;
           </Text>
           <Body>Tell us what is wrong and where, and we will contact you to arrange a visit.</Body>
           <Button label="Request a call-out" hint="Opens a short form" onPress={onRequest} testID="request-callout" />
+        </Card>
+
+        <Card>
+          <Text style={[ui.body, ui.strong]} accessibilityRole="header">
+            Already our customer?
+          </Text>
+          <Body>Sign in with a code by SMS to the number we have for you.</Body>
+          <Button label="Your account" kind="secondary" hint="Opens sign-in" onPress={onAccount} testID="your-account" />
         </Card>
 
         <PhoneButton onPress={() => void Linking.openURL(PHONE_HREF).catch(() => undefined)} />

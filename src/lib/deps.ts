@@ -1,11 +1,14 @@
 import * as Crypto from "expo-crypto";
 import * as WebBrowser from "expo-web-browser";
-import { AppState, Linking } from "react-native";
+import { AppState, Linking, Platform } from "react-native";
+import type { AccountDeps } from "../components/AccountScreen";
 import type { PayDeps } from "../components/PayScreen";
 import type { RequestDeps } from "../components/RequestScreen";
 import { PHONE_HREF } from "../constants/company";
 import { config } from "./config";
+import { readMe, requestCode, signIn, signOut } from "./accountApi";
 import { submitEnquiry } from "./enquiryApi";
+import { secureSession } from "./secureSession";
 import { readRequest, startCheckout } from "./payApi";
 
 /** The real outside world for the payment screen. Tests pass their own. */
@@ -48,4 +51,18 @@ export const realRequestDeps: RequestDeps = {
   submit: (body) => submitEnquiry(config.apiBase, body),
   newKey: () => Crypto.randomUUID(),
   openPhone: () => void Linking.openURL(PHONE_HREF).catch(() => undefined),
+};
+
+/** What the server is told the phone is: a word staff see beside the session, never a model or an id. */
+export const deviceLabel = (os: string): string => (os === "android" ? "Android" : os === "ios" ? "iPhone" : "Phone");
+
+/** The real outside world for signing in (decision 0008). */
+export const realAccountDeps: AccountDeps = {
+  store: secureSession,
+  requestCode: (phone) => requestCode(config.apiBase, phone),
+  signIn: (phone, code) => signIn(config.apiBase, phone, code, deviceLabel(Platform.OS)),
+  readMe: (token) => readMe(config.apiBase, token),
+  signOut: (token) => signOut(config.apiBase, token),
+  openPhone: () => void Linking.openURL(PHONE_HREF).catch(() => undefined),
+  now: () => Date.now(),
 };

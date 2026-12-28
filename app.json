@@ -65,6 +65,13 @@
           "resizeMode": "contain",
           "backgroundColor": "#12131B"
         }
+      ],
+      [
+        "expo-secure-store",
+        {
+          "faceIDPermission": false,
+          "configureAndroidBackup": true
+        }
       ]
     ],
     "experiments": {

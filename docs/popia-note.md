@@ -16,12 +16,20 @@ handle information on its behalf or, for card details, under their own duties.
 | Visitor's internet address | To limit abuse | Memory only, for minutes | Nobody | Not stored by the payment code |
 | **Request a call-out** (decision 0007): name, phone, optional email, suburb or town, the kind of work, what is wrong, how to reply, and which consent wording was ticked | To answer the request. Typed by the person, with consent | Manager database, with website enquiries | Staff; the office inbox gets an alert | **Client to decide** for requests that never become work (the same open question as website enquiries) |
 
-**On the phone:** nothing personal is saved. No analytics, tracking, location or contacts. What is typed into
+| **Customer accounts** (decision 0008): which phone number signed in, when, sign-in codes (as a hash only), sessions (as a hash only), and an audit of sign-ins with no number in it | To show customers their own documents, and to stop misuse | Manager database | Staff (sessions and audit) | Codes: days. Sessions: until 30 days unused or 180 days. Audit: **client to decide** |
+
+**On the phone:** nothing personal is saved, apart from the sign-in session (below). No analytics, tracking, location or contacts. What is typed into
 "Request a call-out" stays in the screen's memory and is gone when the screen closes.
 
 **Consent wording** for "Request a call-out" is the website form's, with "enquiry" changed to "request"
 (`src/constants/enquiry.ts`, version `app-2026-12-28`). **The owner checks it before release.** It is a consent
 to answer this request, not to marketing.
+
+**The sign-in session** is a random token in the phone's secure storage, for this phone only. It is not personal
+information by itself, but it opens the customer's documents, so it is treated like a key: it is deleted on
+sign-out and when the server says the session has ended. The customer's name is never stored on the phone.
+
+**The sign-in code by SMS** is a service message to a number the customer typed, and costs the company a credit.
 
 **A customer who wants their information seen, corrected or removed** phones +27 71 101 8493 or writes to
 ramsatelec@gmail.com. Payment records the law requires must stay for as long as it says.
