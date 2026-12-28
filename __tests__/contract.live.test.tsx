@@ -15,6 +15,7 @@ import { isAllowedCheckoutUrl } from "../src/lib/checkoutUrl";
 import { resolveConfig } from "../src/lib/config";
 import { readMe, requestCode, signIn, signOut } from "../src/lib/accountApi";
 import { readDocuments } from "../src/lib/documentsApi";
+import { forgetDevice, registerDevice } from "../src/lib/pushApi";
 import { submitEnquiry, toBody } from "../src/lib/enquiryApi";
 import { readRequest, startCheckout } from "../src/lib/payApi";
 import { pollUntilSettled } from "../src/lib/poll";
@@ -249,8 +250,16 @@ runAccounts("customer accounts against the real Manager API (customer-app.md 1.1
       expect((await liveFetch(found!.viewUrl!)).status).toBe(200);
     }
 
+    // Section 12. Push goes to the server's fake sender in Development: nothing reaches Google or Apple.
+    const pushToken = `fcm-live-check-${Date.now()}-aaaaaaaa`;
+    expect(await registerDevice(BASE, r.token, "android", pushToken, liveFetch)).toEqual({ kind: "ok" });
+    expect(await registerDevice(BASE, r.token, "android", "short", liveFetch)).toEqual({ kind: "refused" });
+    expect(await forgetDevice(BASE, r.token, liveFetch)).toEqual({ kind: "ok" });
+    expect(await registerDevice(BASE, r.token, "ios", "a".repeat(64), liveFetch)).toEqual({ kind: "ok" });
+
     await signOut(BASE, r.token, liveFetch);
     expect((await readMe(BASE, r.token, liveFetch)).kind).toBe("signedOut");
+    expect(await registerDevice(BASE, r.token, "android", pushToken, liveFetch)).toEqual({ kind: "signedOut" });
   });
 
   it("a number not on file gets the very same answer", async () => {

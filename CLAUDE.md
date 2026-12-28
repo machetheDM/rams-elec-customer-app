@@ -133,6 +133,7 @@ rules, and that the release gate refuses an unready store build.
 | `src/app/account.tsx`, `src/components/AccountScreen.tsx` | "Your account" (decision 0008): phone, code by SMS, who is signed in, sign out. A 401 forgets the token |
 | `src/lib/accountApi.ts`, `src/lib/session.ts`, `src/lib/secureSession.ts` | Customer contract 1.1, section 10; the session token in secure storage, the one thing kept |
 | `src/components/DocumentsList.tsx`, `src/lib/documentsApi.ts` | Contract 1.2, section 11: the signed-in customer's invoices, receipts and warranty letters, each opening its own page; links outside three pages on the API's address are dropped (decision 0009) |
+| `src/components/NotificationsCard.tsx`, `src/lib/pushApi.ts`, `src/lib/phoneNotifications.ts` | Contract 1.3, section 12: two fixed service notices; permission asked only on the tap; the choice per sign-in; a tapped notice opens Your account only (decision 0010) |
 | `src/app/demo.tsx`, `src/demo/` | Invented-data screens for store screenshots. **Development builds only**; a release redirects home |
 | `store/` | Listing text and the release gate's answers. Not secret; the owner fills them in |
 | `eas.json`, `scripts/release-gate.mjs` | Build profiles; a production build is refused until `store/release-gate.json` holds |
@@ -162,6 +163,13 @@ owner can try it in Expo Go now (`docs/testing.md`); test builds show a "Try the
 - **The customer's documents: built.** Manager pull request #12 (contract 1.2, section 11) and this
   repository's pull request. Checked by tests and live: a call-out paid on the fake gateway appears as a paid
   invoice with its receipt, and its page opens.
+
+- **Push notifications: built, never sent to a phone.** Manager pull request #13 (contract 1.3, section 12) and
+  this repository's pull request. Off by default; in Development the server's pushes go to a fake. Android builds
+  need `google-services.json` from the private deployment repository (question 13).
+
+- **The website's chatbot in the app: not built.** It depends on the website's open pull requests and a Manager
+  chat endpoint that does not exist yet. Nothing here touches them.
 
 ## Still open
 

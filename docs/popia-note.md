@@ -32,6 +32,12 @@ sign-out and when the server says the session has ended. The customer's name is 
 **The customer's documents** (decision 0009) are read from the server each time the screen opens and never
 stored on the phone. Opening one shows its existing page, the same as its QR code.
 
+**Push notifications** (decision 0010) are service messages only: "Payment received" and "Your warranty letter
+is ready", with no name or amount. The customer turns them on with a tap, for that sign-in only, and can turn
+them off in the app or the phone's settings. The server keeps the phone's push token while the sign-in lasts,
+and a record of each notice (kind, when, whether it went) for 30 days. Google or Apple carries each notice to the
+phone; neither is told what it is about beyond the fixed words.
+
 **The sign-in code by SMS** is a service message to a number the customer typed, and costs the company a credit.
 
 **A customer who wants their information seen, corrected or removed** phones +27 71 101 8493 or writes to
@@ -43,6 +49,7 @@ ramsatelec@gmail.com. Payment records the law requires must stay for as long as 
   contains the company, the amount and the link, and nothing else.
 - **"Get the app", "rate us", offers and news are marketing.** POPIA section 69 needs consent, or an existing
   customer who was given the chance to refuse, and an opt-out in every message.
+- **Push notifications are service messages**: two fixed notices about the customer's own payment and letter.
 - In the code these are separate paths. **Version 1 has no marketing path at all.** The words "Get the
   app" may appear on the payment page, never in the SMS.
 

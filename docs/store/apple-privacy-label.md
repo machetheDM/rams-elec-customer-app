@@ -28,7 +28,8 @@ The owner enters these in App Store Connect. Recheck them whenever the app or th
 | Contact Info → **Physical Address** | Suburb or town typed into the same form. **Owner to check** against Apple's wording | App Functionality | Yes | No |
 | User Content → **Other User Content** | What is wrong, typed into the same form | App Functionality | Yes | No |
 | Identifiers → **User ID** | **Owner to check.** Signing in links the app to the customer record; the phone number is the only identifier, declared above | App Functionality | Yes | No |
-| Device ID, Location (measured), Contacts, Usage Data, Diagnostics, Browsing History | **No** | — | — | — |
+| Identifiers → **Device ID** | **Owner to check.** The push token goes to our server only if a signed-in customer turns notifications on. Apple's page lists "Device ID" for identifiers such as the advertising identifier; whether a push token counts is not stated there | App Functionality | Yes | No |
+| Location (measured), Contacts, Usage Data, Diagnostics, Browsing History | **No** | — | — | — |
 
 The internet address that our server uses for rate limiting is held in memory for minutes and not stored, so
 by Apple's definition of "collect" it is not collected. **Owner to confirm** with the Manager repository's

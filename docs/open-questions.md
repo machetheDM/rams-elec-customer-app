@@ -21,6 +21,7 @@ Asked at the end of Phase 0, 23 December 2026. Write each answer and its date he
 | 10 | **Consent wording** for "Request a call-out" | The website form's wording, checked by the owner (`src/constants/enquiry.ts`) | |
 
 | 11 | **Blocking a customer's sign-in** (a recycled number, a lost phone): the Manager API can, the staff app has no screen yet | Add the staff screen before accounts are switched on ([0008](decisions/0008-customer-accounts-by-sms-code.md)) | |
+| 13 | **Firebase and Apple push keys** for notifications: who makes the Firebase project and the Apple key, and where `google-services.json` lives | The owner, under the client's accounts once they exist; the file in the private deployment repository ([0010](decisions/0010-push-notifications.md)) | |
 | 12 | **Apple and accounts:** Apple asks apps that create accounts to let people delete them in the app. This app creates none (customers are added by staff) | Confirm with Apple's current guideline 5.1.1 before submitting; offer "ask us to delete" by phone and email meanwhile | |
 
 ## Store accounts: what is known

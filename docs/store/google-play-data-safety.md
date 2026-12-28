@@ -22,7 +22,8 @@ each answer there.
 | App activity → **Other user-generated content** | What is wrong, typed into the call-out form | `src/lib/enquiryApi.ts` |
 | Personal info → **User IDs** | **Owner to check.** Signing in links the app to the customer record by the phone number already declared above; no other identifier is made | `src/lib/accountApi.ts` |
 | Account creation | **No account is created in the app**: customers already on file sign in with a code. In the form, answer the account-deletion question with the phone and email route | decision 0008 |
-| Location (measured), Contacts, Photos, Files, Device IDs, Crash logs | **Not collected** | The Android manifest asks for the internet only (checked with `npx expo prebuild`, `docs/testing.md`) |
+| Device or other IDs → **Device or other IDs** | **Owner to check.** If a signed-in customer turns notifications on, the phone's push token goes to our server, to send two service notices. Purpose: **App functionality**. Optional | `src/lib/pushApi.ts`, decision 0010 |
+| Location (measured), Contacts, Photos, Files, Crash logs | **Not collected** | The Android manifest asks for the internet and, on a tap, notifications (checked with `npx expo prebuild`, `docs/testing.md`) |
 
 Shared with third parties: the payment itself is processed by the gateway, which the customer uses directly on
 its own page. **Owner to confirm** in the form whether Google counts that as sharing by the app.
