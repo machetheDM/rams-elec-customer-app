@@ -73,6 +73,22 @@ WIRED means built and tested here, not yet run on a phone (rule ALL-1).
 | A look-alike checkout page | The app opens only `https://secure.peachpayments.com` in a release, in the system browser sheet with its address bar | WIRED: `src/lib/checkoutUrl.ts` |
 | T18 poisoned dependency | Lock file, `npm ci`, a blocking audit of shipped packages, actions pinned by commit | WIRED: `.github/workflows/ci.yml`, `scripts/audit-shipped.mjs` |
 
+## Request a call-out (decision 0007, 28 December 2026)
+
+The app posts to the website's enquiry endpoint. Its threats are the website form's, already answered in the
+Manager repository; this is what changes with the app.
+
+| # | Threat | Answer | Left over |
+|---|---|---|---|
+| T20 | **Spam or a bot** through the app's path | The same endpoint and limits as the website: five per visitor per 10 minutes, 60 an hour in all, a switch, a 16 KB limit. `source: "app"` skips nothing | Medium while the bot check is off: the app cannot show Turnstile (decision 0007 lists the options) |
+| T21 | **A request in someone else's name**, to annoy them or waste a call-out | Staff phone the number back before anything is booked. Nothing becomes a customer or a job by itself | Low |
+| T22 | **Personal details left on a shared phone** | Nothing typed is saved; leaving the screen forgets it | Very low |
+
+| Threat | What the app does | Status |
+|---|---|---|
+| T20 | Never claims a request was sent unless the server answered 201 or 200; on no answer, says it cannot tell and that sending again is safe (same key) | WIRED: `src/components/RequestScreen.tsx`, `__tests__/RequestScreen.test.tsx` |
+| T22 | The form's state lives in the screen only | WIRED: `src/components/RequestScreen.tsx` |
+
 ## Refunds and disputes: who does what
 
 PLANNED, for the client to confirm.

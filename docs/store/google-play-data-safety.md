@@ -15,7 +15,11 @@ each answer there.
 | Financial info → **Purchase history** | **Collected**, not shared. Required. Purpose: **App functionality** | Our server records that the fee was paid |
 | Financial info → User payment info | **Not collected by us.** Card details are typed on the gateway's page | `src/lib/deps.ts` opens the gateway in the system browser |
 | Personal info → Email address | **Not collected today.** If a gateway that needs one is chosen, it is passed to the gateway, not kept by us: then check whether Google counts that as "shared" | `needsEmail` in contract section 2 |
-| Location, Contacts, Photos, Files, App activity, Device IDs, Crash logs | **Not collected** | The Android manifest asks for the internet only (checked with `npx expo prebuild`, `docs/testing.md`) |
+| Personal info → **Name**, **Phone number** | **Collected** when someone requests a call-out, not shared. Optional for the app as a whole (only that form). Purpose: **App functionality** (we contact them) | `src/lib/enquiryApi.ts` |
+| Personal info → **Email address** (again) | **Collected** if typed into the call-out form; optional | `src/lib/enquiryApi.ts` |
+| Personal info → **Address** | Suburb or town typed into the call-out form. **Owner to check** whether Google counts a suburb as "Address" or "Approximate location" (it is typed, not measured) | `src/lib/enquiryApi.ts` |
+| App activity → **Other user-generated content** | What is wrong, typed into the call-out form | `src/lib/enquiryApi.ts` |
+| Location (measured), Contacts, Photos, Files, Device IDs, Crash logs | **Not collected** | The Android manifest asks for the internet only (checked with `npx expo prebuild`, `docs/testing.md`) |
 
 Shared with third parties: the payment itself is processed by the gateway, which the customer uses directly on
 its own page. **Owner to confirm** in the form whether Google counts that as sharing by the app.

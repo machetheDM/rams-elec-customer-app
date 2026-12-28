@@ -14,8 +14,14 @@ handle information on its behalf or, for card details, under their own duties.
 | Email typed on the payment screen, if the gateway needs one | The gateway's receipt | Passed to the gateway, **not kept by us** | The gateway | The gateway's policy |
 | Card or bank details | To pay | **Only at the gateway** | The gateway and banks | The gateway's policy |
 | Visitor's internet address | To limit abuse | Memory only, for minutes | Nobody | Not stored by the payment code |
+| **Request a call-out** (decision 0007): name, phone, optional email, suburb or town, the kind of work, what is wrong, how to reply, and which consent wording was ticked | To answer the request. Typed by the person, with consent | Manager database, with website enquiries | Staff; the office inbox gets an alert | **Client to decide** for requests that never become work (the same open question as website enquiries) |
 
-**On the phone:** nothing personal is saved. No analytics, tracking, location or contacts.
+**On the phone:** nothing personal is saved. No analytics, tracking, location or contacts. What is typed into
+"Request a call-out" stays in the screen's memory and is gone when the screen closes.
+
+**Consent wording** for "Request a call-out" is the website form's, with "enquiry" changed to "request"
+(`src/constants/enquiry.ts`, version `app-2026-12-28`). **The owner checks it before release.** It is a consent
+to answer this request, not to marketing.
 
 **A customer who wants their information seen, corrected or removed** phones +27 71 101 8493 or writes to
 ramsatelec@gmail.com. Payment records the law requires must stay for as long as it says.

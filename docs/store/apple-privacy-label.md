@@ -17,14 +17,17 @@ The owner enters these in App Store Connect. Recheck them whenever the app or th
 
 ## Proposed answers
 
-**Does this app collect data? Yes**, but only the item below, and only to provide the app's function.
+**Does this app collect data? Yes**, only the items below, and only to provide the app's function.
 
 | Data type | Collected? | Why | Linked to the person? | Used for tracking? |
 |---|---|---|---|---|
 | Purchases → **Purchase History** | **Yes.** Our server records that the fee on a link was paid, against the customer the link was made for | App Functionality | **Yes**: the payment request belongs to a known customer | No |
 | Contact Info → **Email Address** | **Only if** the gateway needs one (`needsEmail`). Peach, as planned, does not, so **No** today. Passed to the gateway, not kept by us; the gateway keeps it | App Functionality | — | No |
 | Financial Info → **Payment Info** | **No**: entered on the gateway's page, never available to us (Apple's own exception above) | — | — | — |
-| Identifiers, Location, Contacts, Usage Data, Diagnostics, Browsing History | **No** | — | — | — |
+| Contact Info → **Name**, **Phone Number**, **Email Address** (optional) | **Yes**, typed into "Request a call-out" | App Functionality (we contact them) | **Yes** | No |
+| Contact Info → **Physical Address** | Suburb or town typed into the same form. **Owner to check** against Apple's wording | App Functionality | Yes | No |
+| User Content → **Other User Content** | What is wrong, typed into the same form | App Functionality | Yes | No |
+| Identifiers, Location (measured), Contacts, Usage Data, Diagnostics, Browsing History | **No** | — | — | — |
 
 The internet address that our server uses for rate limiting is held in memory for minutes and not stored, so
 by Apple's definition of "collect" it is not collected. **Owner to confirm** with the Manager repository's

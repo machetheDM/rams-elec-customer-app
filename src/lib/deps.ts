@@ -2,8 +2,10 @@ import * as Crypto from "expo-crypto";
 import * as WebBrowser from "expo-web-browser";
 import { AppState, Linking } from "react-native";
 import type { PayDeps } from "../components/PayScreen";
+import type { RequestDeps } from "../components/RequestScreen";
 import { PHONE_HREF } from "../constants/company";
 import { config } from "./config";
+import { submitEnquiry } from "./enquiryApi";
 import { readRequest, startCheckout } from "./payApi";
 
 /** The real outside world for the payment screen. Tests pass their own. */
@@ -39,4 +41,11 @@ export const realDeps: PayDeps = {
   newKey: () => Crypto.randomUUID(),
   sleep: (ms) => new Promise((resolve) => setTimeout(resolve, ms)),
   now: () => Date.now(),
+};
+
+/** The real outside world for "Request a call-out". */
+export const realRequestDeps: RequestDeps = {
+  submit: (body) => submitEnquiry(config.apiBase, body),
+  newKey: () => Crypto.randomUUID(),
+  openPhone: () => void Linking.openURL(PHONE_HREF).catch(() => undefined),
 };

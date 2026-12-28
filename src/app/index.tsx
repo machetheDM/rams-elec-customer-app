@@ -8,19 +8,25 @@ import { SERVICES } from "../constants/services";
 import { demoEnabled } from "../demo/demoDeps";
 
 /**
- * Opening the app without a link. Version 1 only takes payments from a link, so this screen says
- * how to get one, and shows who the company is. No store badges, no prices, no promises.
+ * Opening the app without a link: how a payment link arrives, a way to request a call-out
+ * (decision 0007), and who the company is. No store badges, no prices, no promises.
  */
 export default function Home() {
   const router = useRouter();
-  return <HomeScreen showDemo={demoEnabled(typeof __DEV__ !== "undefined" && __DEV__)} onDemo={() => router.push("/demo")} />;
+  return (
+    <HomeScreen
+      showDemo={demoEnabled(typeof __DEV__ !== "undefined" && __DEV__)}
+      onDemo={() => router.push("/demo")}
+      onRequest={() => router.push("/request")}
+    />
+  );
 }
 
 /**
  * `showDemo` is true only in development and Expo Go builds. A store build never shows the demo
  * button, and its /demo address sends people home (src/app/demo.tsx).
  */
-export function HomeScreen({ showDemo, onDemo }: { showDemo: boolean; onDemo: () => void }) {
+export function HomeScreen({ showDemo, onDemo, onRequest }: { showDemo: boolean; onDemo: () => void; onRequest: () => void }) {
   return (
     <SafeAreaView style={home.safe} edges={["top", "bottom"]}>
       <ScrollView contentContainerStyle={home.content}>
@@ -45,6 +51,14 @@ export function HomeScreen({ showDemo, onDemo }: { showDemo: boolean; onDemo: ()
             pay.
           </Body>
           <Body muted>We never ask for card details by phone or SMS.</Body>
+        </Card>
+
+        <Card>
+          <Text style={[ui.body, ui.strong]} accessibilityRole="header">
+            Need us to come out?
+          </Text>
+          <Body>Tell us what is wrong and where, and we will contact you to arrange a visit.</Body>
+          <Button label="Request a call-out" hint="Opens a short form" onPress={onRequest} testID="request-callout" />
         </Card>
 
         <PhoneButton onPress={() => void Linking.openURL(PHONE_HREF).catch(() => undefined)} />
