@@ -16,6 +16,8 @@ Personal Information Act (POPIA).
 - **On your phone, the app keeps nothing about you**, except, if you sign in, a random sign-in key in your phone's
   secure storage. It is deleted when you sign out. What you type into the call-out form is forgotten when you
   leave the screen.
+- **When you are signed in**, the app shows the invoices, receipts and warranty letters we have given you,
+  read from our system each time. It keeps no copy. Opening one shows its page, the same as its QR code.
 - **Signing in is optional** and only for customers already on our records. You type the phone number we have
   for you, we send a code to it by SMS, and you type the code. Paying from a link never needs it. The link's code is kept
   in the phone's memory only while the payment screen is open.

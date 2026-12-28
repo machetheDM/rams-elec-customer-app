@@ -29,6 +29,9 @@ to answer this request, not to marketing.
 information by itself, but it opens the customer's documents, so it is treated like a key: it is deleted on
 sign-out and when the server says the session has ended. The customer's name is never stored on the phone.
 
+**The customer's documents** (decision 0009) are read from the server each time the screen opens and never
+stored on the phone. Opening one shows its existing page, the same as its QR code.
+
 **The sign-in code by SMS** is a service message to a number the customer typed, and costs the company a credit.
 
 **A customer who wants their information seen, corrected or removed** phones +27 71 101 8493 or writes to

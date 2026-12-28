@@ -114,4 +114,15 @@ describe("Your account", () => {
     expect(w.held()).toBeNull();
     expect(screen.getByText("You are signed out.")).toBeTruthy();
   });
+
+  it("when the documents below hear a 401, the token is forgotten and sign-in comes back", async () => {
+    const w = world({ stored: SESSION });
+    await render(
+      <AccountScreen deps={w.deps} signedIn={(_t, onSignedOut) => <Text onPress={onSignedOut}>Session ended below</Text>} />,
+    );
+    await fireEvent.press(await screen.findByText("Session ended below"));
+    expect(await screen.findByText("You were signed out. Sign in again with a code by SMS.")).toBeTruthy();
+    expect(w.held()).toBeNull();
+  });
 });
+

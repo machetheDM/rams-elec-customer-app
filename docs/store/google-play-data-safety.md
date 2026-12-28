@@ -13,6 +13,7 @@ each answer there.
 | Is all user data encrypted in transit? | **Yes** | A release build talks only to `https://api.ramsatelec.co.za` (`src/lib/config.ts`) |
 | Do you provide a way for users to request that their data be deleted? | **Yes**: by phone or email (the privacy policy) | No account exists to delete in the app |
 | Financial info → **Purchase history** | **Collected**, not shared. Required. Purpose: **App functionality** | Our server records that the fee was paid |
+| Financial info → **Purchase history** (again) | Signed-in customers see their own invoices and receipts, read from our server, not kept on the phone. Same category as above | `src/lib/documentsApi.ts` |
 | Financial info → User payment info | **Not collected by us.** Card details are typed on the gateway's page | `src/lib/deps.ts` opens the gateway in the system browser |
 | Personal info → Email address | **Not collected today.** If a gateway that needs one is chosen, it is passed to the gateway, not kept by us: then check whether Google counts that as "shared" | `needsEmail` in contract section 2 |
 | Personal info → **Name**, **Phone number** | **Collected** when someone requests a call-out, not shared. Optional for the app as a whole (only that form). Purpose: **App functionality** (we contact them) | `src/lib/enquiryApi.ts` |

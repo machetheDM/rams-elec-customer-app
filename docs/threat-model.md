@@ -108,6 +108,19 @@ Manager repository; this is what changes with the app.
 | T27 | "We will never phone or message you to ask for this code" on the code screen | WIRED: `src/components/AccountScreen.tsx` |
 | T28, T29 | The token alone is kept, in secure storage (`WHEN_UNLOCKED_THIS_DEVICE_ONLY`); a 401 forgets it; signing out tells the server and forgets it | WIRED: `src/lib/secureSession.ts`, `__tests__/secureSession.test.ts`, `__tests__/AccountScreen.test.tsx` |
 
+## The customer's documents (decision 0009, 28 December 2026)
+
+| # | Threat | Answer | Left over |
+|---|---|---|---|
+| T31 | **Someone else's documents**: a signed-in customer asks for another's | The request carries no customer id; the server reads only the session's own customer. Checked over HTTP in the Manager repository | Very low |
+| T32 | **A redirected link**: a confused or tampered answer points "Open" at a look-alike page | The app opens only the three document pages on the API's own address, with a token and nothing after it | Very low |
+| T33 | **More shown than the customer had**: drafts, cancelled invoices, withdrawn letters | The server lists only what was issued; the app shows only what it is sent | Low |
+
+| Threat | What the app does | Status |
+|---|---|---|
+| T32 | Links outside the allow-list are dropped; the document stays listed without an Open button | WIRED: `src/lib/documentsApi.ts`, `__tests__/documentsApi.test.ts` |
+| T28 | Documents are read each time and never kept; a 401 while reading them signs the app out | WIRED: `src/components/DocumentsList.tsx`, `__tests__/AccountScreen.test.tsx` |
+
 ## Refunds and disputes: who does what
 
 PLANNED, for the client to confirm.

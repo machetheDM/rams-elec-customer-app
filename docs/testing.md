@@ -23,6 +23,8 @@ node --test scripts/*.test.mjs && node scripts/check-docs.mjs
 | Accounts: every status code of section 10, its own header, token shape | `__tests__/accountApi.test.ts` |
 | Sign-in screen: code steps, the minute before a new code, a 401 forgets the token, server down keeps it, sign-out | `__tests__/AccountScreen.test.tsx` |
 | The session in secure storage, this device only | `__tests__/secureSession.test.ts` |
+| Documents: section 11's shape, money as text, and the link allow-list (look-alike hosts, other pages, user-info tricks) | `__tests__/documentsApi.test.ts` |
+| The documents list: statuses, Open and PDF, no link no button, empty, a 401 hands back to sign-in, server down | `__tests__/DocumentsList.test.tsx` |
 
 ## On a phone, today, with Expo Go
 
@@ -55,7 +57,9 @@ leave ten minutes between runs.
 Accounts need one invented customer on the local API first (added by staff there, with a number such as
 `+27 00 000 0301`), then `CONTRACT_ACCOUNT_PHONE="+27 00 000 0301"` beside `CONTRACT_API_BASE`. In Development the
 API's codes go to a fake sender, which the test reads; nothing is sent. One code a minute per number, so wait a
-minute between runs.
+minute between runs. Add `CONTRACT_ACCOUNT_INVOICE=INV-…` to check that one of that customer's invoices is listed
+and its page opens (pay a call-out fee for them on the fake gateway first, and start the API with
+`Payments__DevelopmentBaseUrl` set to its own address, so its links match `CONTRACT_API_BASE`).
 
 The API limits how many checkouts one visitor may start in a while. Run it once with fresh links, and wait
 about ten minutes before a second run; otherwise the second run's checkouts are refused with 429, which is

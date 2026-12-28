@@ -11,7 +11,8 @@ import { Body, Button, Card, Heading, Logo, Notice, PhoneButton, styles as ui } 
  * AccountDeps, so tests drive every answer the contract lists. The only thing kept on the phone is the
  * session token, in secure storage (rule 6); the name is read from the server each time.
  *
- * `signedIn` is what the signed-in part shows below the name: the documents list, in the next pull request.
+ * `signedIn` is what the signed-in part shows below the name: the documents list (decision 0009). It is
+ * handed the token, and a function to call when the server says the session has ended.
  */
 export interface AccountDeps {
   store: SessionStore;
@@ -31,7 +32,13 @@ type Phase =
   | { kind: "off" }
   | { kind: "unreachable"; retry: "session" | "none" };
 
-export function AccountScreen({ deps, signedIn }: { deps: AccountDeps; signedIn?: (token: string) => ReactNode }) {
+export function AccountScreen({
+  deps,
+  signedIn,
+}: {
+  deps: AccountDeps;
+  signedIn?: (token: string, onSignedOut: () => void) => ReactNode;
+}) {
   const [phase, setPhase] = useState<Phase>({ kind: "checking" });
   const [phone, setPhone] = useState("");
   const [code, setCode] = useState("");
@@ -119,6 +126,11 @@ export function AccountScreen({ deps, signedIn }: { deps: AccountDeps; signedIn?
         return setPhase({ kind: "unreachable", retry: "none" });
     }
   }
+
+  /** The server said 401 somewhere below: forget the token, as on opening. */
+  const endedElsewhere = useCallback(() => {
+    void deps.store.clear().then(() => setPhase({ kind: "phone", note: "You were signed out. Sign in again with a code by SMS." }));
+  }, [deps]);
 
   async function leave() {
     if (phase.kind !== "signedIn") return;
@@ -225,7 +237,7 @@ export function AccountScreen({ deps, signedIn }: { deps: AccountDeps; signedIn?
               </Text>
               {phase.me.phoneEnding ? <Body muted>Signed in with the number ending {phase.me.phoneEnding}</Body> : null}
             </Card>
-            {signedIn ? signedIn(phase.token) : null}
+            {signedIn ? signedIn(phase.token, endedElsewhere) : null}
             <Button label="Sign out" kind="secondary" onPress={() => void leave()} busy={busy} testID="sign-out" />
           </>
         ) : null}

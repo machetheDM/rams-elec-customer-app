@@ -14,6 +14,7 @@ import { PayScreen, type PayDeps } from "../src/components/PayScreen";
 import { isAllowedCheckoutUrl } from "../src/lib/checkoutUrl";
 import { resolveConfig } from "../src/lib/config";
 import { readMe, requestCode, signIn, signOut } from "../src/lib/accountApi";
+import { readDocuments } from "../src/lib/documentsApi";
 import { submitEnquiry, toBody } from "../src/lib/enquiryApi";
 import { readRequest, startCheckout } from "../src/lib/payApi";
 import { pollUntilSettled } from "../src/lib/poll";
@@ -237,6 +238,16 @@ runAccounts("customer accounts against the real Manager API (customer-app.md 1.1
     expect(r.kind).toBe("signedIn");
     if (r.kind !== "signedIn") return;
     expect(await readMe(BASE, r.token, liveFetch)).toEqual({ kind: "ok", me: r.me });
+
+    // Section 11. With CONTRACT_ACCOUNT_INVOICE, that invoice must be listed, with a link the app will open.
+    const docs = await readDocuments(BASE, r.token, liveFetch);
+    expect(docs.kind).toBe("ok");
+    const expected = process.env.CONTRACT_ACCOUNT_INVOICE;
+    if (docs.kind === "ok" && expected) {
+      const found = docs.documents.invoices.find((i) => i.number === expected);
+      expect(found?.viewUrl).toMatch(/\/invoice-view\?token=/);
+      expect((await liveFetch(found!.viewUrl!)).status).toBe(200);
+    }
 
     await signOut(BASE, r.token, liveFetch);
     expect((await readMe(BASE, r.token, liveFetch)).kind).toBe("signedOut");
