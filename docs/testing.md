@@ -45,7 +45,9 @@ the API doing its job, not the app failing.
 `npx expo prebuild` was run once in a scratch copy on 28 December 2026 (not committed; Expo generates them at
 build time). The Android manifest asked for the internet only once vibration was blocked, claimed
 `https://api.ramsatelec.co.za/pay` with `autoVerify`, and allowed plain HTTP in debug builds only. The iPhone
-project had the `applinks:api.ramsatelec.co.za` entitlement and refused arbitrary plain HTTP.
+project had the `applinks:api.ramsatelec.co.za` entitlement and refused arbitrary plain HTTP. After Phase 3's
+icons, a second run produced the splash logo for each Android density on the `#12131B` ground, and an opaque
+1024 × 1024 iPhone icon (Apple refuses icons with transparency).
 
 ## Not testable here
 

@@ -106,6 +106,9 @@ CI (`.github/workflows/ci.yml`) runs all of these on every pull request and ever
 `npx expo export` for both phones. `check-docs.mjs` fails if the app job loses lint, type-check, tests or audit.
 No scheduled jobs without asking.
 
+`node --test scripts/*.test.mjs` also checks the store text against each store's limits and the honesty
+rules, and that the release gate refuses an unready store build.
+
 `npm run test:contract` runs the app's own code against a **local** Manager API with its fake gateway
 (`docs/testing.md`). It is skipped in CI and refuses any address not on this machine.
 
@@ -120,17 +123,23 @@ No scheduled jobs without asking.
 | `src/lib/checkoutUrl.ts`, `src/lib/config.ts` | Which checkout pages may open; release vs development |
 | `src/constants/` | Company facts, services and brand, each naming its source in the website repository |
 | `src/app/index.tsx` | Opening the app without a link: how to get one, hours, services. No prices, no badges |
+| `src/app/demo.tsx`, `src/demo/` | Invented-data screens for store screenshots. **Development builds only**; a release redirects home |
+| `store/` | Listing text and the release gate's answers. Not secret; the owner fills them in |
+| `eas.json`, `scripts/release-gate.mjs` | Build profiles; a production build is refused until `store/release-gate.json` holds |
 
 Decisions about this layout are in [0006](docs/decisions/0006-how-the-app-is-built.md).
 
 ## State, 28 December 2026
 
-Decisions 0001–0005 are accepted by the owner; 0006 is for review with Phase 2. **Phase 1, the server side,
-is built** in the Manager repository (private) with a fake gateway and is not deployed. **Phase 2, this app, is
-built** (Expo SDK 58) on a pull request: the link opens the payment screen, pays through the gateway's page,
-shows "paid" only from the server, and handles expired, cancelled, offline and server-down. Tested by unit and
-screen tests, and by `__tests__/contract.live.test.tsx` against the real Manager API with its fake gateway
-(8 of 8 on 28 December 2026). **Not yet run on a phone**, nor against Peach. Phase 3 (store readiness) is next.
+Decisions 0001–0005 are accepted by the owner; 0006 is for review. **Phase 1, the server side, is built** in the
+Manager repository (private) with a fake gateway and is not deployed. **Phase 2, this app, is built** (Expo
+SDK 58, pull request #1): the link opens the payment screen, pays through the gateway's page, shows "paid" only
+from the server, and handles expired, cancelled, offline and server-down. Checked by tests, and against the real
+Manager API with its fake gateway (8 of 8). **Phase 3, store readiness, is prepared** on the branch after it: icons
+and splash from the real logo, dev-only demo screens for screenshots, listing text and privacy drafts, EAS build
+profiles and a release gate that refuses a store build until the people-only steps are done
+(`docs/store/release-checklist.md`). **Nothing has run on a phone, and no build has run**: that needs the
+owner's Expo account.
 
 ## Still open
 
@@ -139,5 +148,6 @@ screen tests, and by `__tests__/contract.live.test.tsx` against the real Manager
 - Gateway: Peach recommended (0002). Items marked **(s)** there are search extracts, not read at the source.
 - CI first passed on GitHub on 23 December 2026. DSO-2: each scan must also be shown failing on a planted problem **on GitHub**. So far shown locally only.
 - On a phone: the link opening the app needs a development build (an Expo account) and the store fingerprints on the server (decision 0001). Screen readers and the largest text sizes are checked in tests only.
-- The icons and splash are still Expo's placeholders. Phase 3 replaces them from the logo.
+- Store screenshots: none taken (no emulator here). The shot list is `docs/store/screenshots.md`.
+- How App Review tries a payment-only app, and where the privacy policy is published: the owner and client decide (`docs/store/release-checklist.md`).
 - Test-tool advisories (jsdom, parse5, glob, minimatch under jest) wait for `jest-expo` to move (decision 0006).

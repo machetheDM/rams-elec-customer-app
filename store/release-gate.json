@@ -1,0 +1,9 @@
+{
+  "_read_me": "Filled in by the owner before the first store build. scripts/release-gate.mjs refuses a production build until every item holds. Nothing here is secret.",
+  "privacyPolicyUrl": "",
+  "supportEmail": "ramsatelec@gmail.com",
+  "listingTextApprovedByClient": false,
+  "dataSafetyAndPrivacyLabelApprovedByOwner": false,
+  "serverTakingPaymentsWithClientTerms": false,
+  "storeFingerprintsOnServer": false
+}
