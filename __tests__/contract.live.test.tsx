@@ -13,6 +13,7 @@ import { fireEvent, render, screen } from "@testing-library/react-native";
 import { PayScreen, type PayDeps } from "../src/components/PayScreen";
 import { isAllowedCheckoutUrl } from "../src/lib/checkoutUrl";
 import { resolveConfig } from "../src/lib/config";
+import { readMe, requestCode, signIn, signOut } from "../src/lib/accountApi";
 import { submitEnquiry, toBody } from "../src/lib/enquiryApi";
 import { readRequest, startCheckout } from "../src/lib/payApi";
 import { pollUntilSettled } from "../src/lib/poll";
@@ -24,6 +25,9 @@ const local = /^http:\/\/(127\.0\.0\.1|localhost):\d+$/.test(BASE);
 const run = local && TOKENS.length >= 4 ? describe : describe.skip;
 /** "Request a call-out" needs no links, only a local API with enquiries switched on (it is, in Development). */
 const runLocal = local ? describe : describe.skip;
+/** Accounts need an invented customer already on file on the local API, with this number (docs/testing.md). */
+const ACCOUNT_PHONE = process.env.CONTRACT_ACCOUNT_PHONE ?? "";
+const runAccounts = local && ACCOUNT_PHONE ? describe : describe.skip;
 
 const dev = resolveConfig(true, BASE);
 const release = resolveConfig(false, undefined);
@@ -205,5 +209,40 @@ runLocal("Request a call-out against the real Manager API (website.md 1.1)", () 
     const r = await submitEnquiry(BASE, { ...toBody(draft, key(), "app-2026-12-28"), phone: "12" }, liveFetch);
     expect(r.kind).toBe("invalid");
     if (r.kind === "invalid") expect(r.errors.phone?.[0]).toMatch(/phone number/);
+  });
+});
+
+runAccounts("customer accounts against the real Manager API (customer-app.md 1.1, section 10)", () => {
+  jest.setTimeout(30_000);
+
+  /** Development only: the fake SMS sender's last code, as the Manager's own HTTP checks read it. */
+  async function fakeSms(phone: string): Promise<string> {
+    for (let i = 0; i < 40; i++) {
+      const res = await liveFetch(`${BASE}/dev/customer-codes?phone=${encodeURIComponent(phone)}`);
+      if (res.status === 200) return ((await res.json()) as { code: string }).code;
+      await realSleep(100);
+    }
+    throw new Error("no code reached the fake sender");
+  }
+
+  it("a code by SMS signs in; the session reads who it is; signing out ends it", async () => {
+    const asked = await requestCode(BASE, ACCOUNT_PHONE, liveFetch);
+    expect(asked).toEqual({ kind: "asked", expiresInSeconds: 600, resendAfterSeconds: 60 });
+
+    const wrong = await signIn(BASE, ACCOUNT_PHONE, "000000", "Android", liveFetch);
+    const code = await fakeSms(ACCOUNT_PHONE);
+    if (code !== "000000") expect(wrong.kind).toBe("refused");
+
+    const r = await signIn(BASE, ACCOUNT_PHONE, code, "Android", liveFetch);
+    expect(r.kind).toBe("signedIn");
+    if (r.kind !== "signedIn") return;
+    expect(await readMe(BASE, r.token, liveFetch)).toEqual({ kind: "ok", me: r.me });
+
+    await signOut(BASE, r.token, liveFetch);
+    expect((await readMe(BASE, r.token, liveFetch)).kind).toBe("signedOut");
+  });
+
+  it("a number not on file gets the very same answer", async () => {
+    expect(await requestCode(BASE, "+27 00 000 0999", liveFetch)).toEqual({ kind: "asked", expiresInSeconds: 600, resendAfterSeconds: 60 });
   });
 });

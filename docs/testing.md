@@ -20,6 +20,9 @@ node --test scripts/*.test.mjs && node scripts/check-docs.mjs
 | Every text colour pair at 4.5:1 or more | `__tests__/contrast.test.ts` |
 | "Request a call-out": the form's rules, every status code of the enquiry contract 1.1, the body sent | `__tests__/enquiryApi.test.ts` |
 | The request screen: every problem at once, the server's 400 beside its field, no answer never read as sent, one key per form | `__tests__/RequestScreen.test.tsx` |
+| Accounts: every status code of section 10, its own header, token shape | `__tests__/accountApi.test.ts` |
+| Sign-in screen: code steps, the minute before a new code, a 401 forgets the token, server down keeps it, sign-out | `__tests__/AccountScreen.test.tsx` |
+| The session in secure storage, this device only | `__tests__/secureSession.test.ts` |
 
 ## On a phone, today, with Expo Go
 
@@ -49,6 +52,11 @@ app's reading of each result. The last test renders the payment screen and pays 
 expects the same answer, and checks a 400 by field. Five requests per visitor per 10 minutes are allowed, so
 leave ten minutes between runs.
 
+Accounts need one invented customer on the local API first (added by staff there, with a number such as
+`+27 00 000 0301`), then `CONTRACT_ACCOUNT_PHONE="+27 00 000 0301"` beside `CONTRACT_API_BASE`. In Development the
+API's codes go to a fake sender, which the test reads; nothing is sent. One code a minute per number, so wait a
+minute between runs.
+
 The API limits how many checkouts one visitor may start in a while. Run it once with fresh links, and wait
 about ten minutes before a second run; otherwise the second run's checkouts are refused with 429, which is
 the API doing its job, not the app failing.
@@ -61,6 +69,11 @@ build time). The Android manifest asked for the internet only once vibration was
 project had the `applinks:api.ramsatelec.co.za` entitlement and refused arbitrary plain HTTP. After Phase 3's
 icons, a second run produced the splash logo for each Android density on the `#12131B` ground, and an opaque
 1024 × 1024 iPhone icon (Apple refuses icons with transparency).
+
+With `expo-secure-store` added for accounts (decision 0008), a third run on 28 December 2026 again asked for the
+internet only on Android, and set the plugin's backup rules (`fullBackupContent`, `dataExtractionRules`) so the
+session is not restored onto another phone. The iPhone project gained no Face ID permission text
+(`faceIDPermission: false`: the app never asks for Face ID).
 
 ## Not testable here
 

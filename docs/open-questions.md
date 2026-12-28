@@ -20,6 +20,9 @@ Asked at the end of Phase 0, 23 December 2026. Write each answer and its date he
 | 9 | **Bot check for "Request a call-out":** the app cannot show Turnstile. If Turnstile goes on, app requests are refused | Leave Turnstile off until spam is seen, then Play Integrity and App Attest ([0007](decisions/0007-request-a-call-out.md)) | |
 | 10 | **Consent wording** for "Request a call-out" | The website form's wording, checked by the owner (`src/constants/enquiry.ts`) | |
 
+| 11 | **Blocking a customer's sign-in** (a recycled number, a lost phone): the Manager API can, the staff app has no screen yet | Add the staff screen before accounts are switched on ([0008](decisions/0008-customer-accounts-by-sms-code.md)) | |
+| 12 | **Apple and accounts:** Apple asks apps that create accounts to let people delete them in the app. This app creates none (customers are added by staff) | Confirm with Apple's current guideline 5.1.1 before submitting; offer "ask us to delete" by phone and email meanwhile | |
+
 ## Store accounts: what is known
 
 - **Apple:** 99 USD a year. An organisation needs a D-U-N-S number, a work email on its own domain and a

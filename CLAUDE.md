@@ -52,8 +52,9 @@ All of that goes in the Manager repository, `docs/integration/customer-app-priva
 3. No key in the app. Anything in an app is public.
 4. The gateway opens in the system browser sheet, never in a web view or frame.
 5. On a 5xx or no answer: show the phone number, and never say whether a payment went through.
-6. Nothing personal is stored on the phone.
-7. No sign-in is needed to pay.
+6. Nothing personal is stored on the phone. The one thing kept is the sign-in session token, in secure storage
+   (`src/lib/secureSession.ts`), for this phone only. Never the name, the number or a document.
+7. No sign-in is needed to pay. Accounts add to the app; they never gate a payment link.
 8. Never link to a store listing that is not live.
 
 ## What an assistant may not do here
@@ -129,6 +130,8 @@ rules, and that the release gate refuses an unready store build.
 | `src/app/index.tsx` | Opening the app without a link: how to get one, "Request a call-out", hours, services. No prices, no badges |
 | `src/app/request.tsx`, `src/components/RequestScreen.tsx` | "Request a call-out" (decision 0007): the website's enquiry form, natively. Nothing typed is saved |
 | `src/lib/enquiryApi.ts`, `src/constants/enquiry.ts` | The website enquiry contract, version 1.1, with `source: "app"`; the form's words and consent version |
+| `src/app/account.tsx`, `src/components/AccountScreen.tsx` | "Your account" (decision 0008): phone, code by SMS, who is signed in, sign out. A 401 forgets the token |
+| `src/lib/accountApi.ts`, `src/lib/session.ts`, `src/lib/secureSession.ts` | Customer contract 1.1, section 10; the session token in secure storage, the one thing kept |
 | `src/app/demo.tsx`, `src/demo/` | Invented-data screens for store screenshots. **Development builds only**; a release redirects home |
 | `store/` | Listing text and the release gate's answers. Not secret; the owner fills them in |
 | `eas.json`, `scripts/release-gate.mjs` | Build profiles; a production build is refused until `store/release-gate.json` holds |
@@ -150,6 +153,10 @@ owner can try it in Expo Go now (`docs/testing.md`); test builds show a "Try the
 
 - **Request a call-out: built.** Manager pull request #10 (website contract 1.1, `source`) and this repository's
   pull request. Not deployed. Checked by tests and live against a local Manager API.
+
+- **Customer accounts: built.** Manager pull request #11 (contract 1.1, section 10) and this repository's pull
+  request. Off by default; in Development the codes go to a fake sender. Checked by tests and live (code, sign-in,
+  who, sign-out, the same answer for a stranger's number). **No staff screen to block a customer yet** (question 11).
 
 ## Still open
 
