@@ -86,6 +86,7 @@ Things that looked fine and were not. Add to it.
 | 2026-12-28 | `npm audit --omit=dev` reported jest as shipped: `expo-router` lists the testing library as an optional peer | Audit what can ship by walking the lock file (`scripts/audit-shipped.mjs`), not by npm's dev flag |
 | 2026-12-28 | The React Native test preset replaces `fetch` with a stub, so a "live" test against a real API got `undefined` and read as "server down" | The live contract test talks HTTP itself and hands the app's functions a real `Response` |
 | 2026-12-28 | TypeScript 6 no longer loads `@types/*` by itself, so `tsc` passed on the app and failed on every test file | Two configs: `tsconfig.json` (app, no globals) and `tsconfig.test.json` (jest, node). `npm run typecheck` runs both |
+| 2026-12-28 | On GitHub, the first test of `PayScreen.test.tsx` once hit jest's 5-second limit: three screen-rendering files start together, and each file's first render pays the cold start (9.7 s for the file that run, 7.5 s the next; about 1 s here) | `testTimeout` is 20 s in `package.json`. The tests wait on no network, so a slow first render is the only cost |
 | 2026-12-28 | A second live run within minutes failed with 429 and looked like a broken app | The API's per-visitor checkout limit working. Fresh links, and a pause between runs (`docs/testing.md`) |
 
 ## Checks
