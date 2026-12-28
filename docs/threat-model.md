@@ -121,6 +121,22 @@ Manager repository; this is what changes with the app.
 | T32 | Links outside the allow-list are dropped; the document stays listed without an Open button | WIRED: `src/lib/documentsApi.ts`, `__tests__/documentsApi.test.ts` |
 | T28 | Documents are read each time and never kept; a 401 while reading them signs the app out | WIRED: `src/components/DocumentsList.tsx`, `__tests__/AccountScreen.test.tsx` |
 
+## Push notifications (decision 0010, 28 December 2026)
+
+| # | Threat | Answer | Left over |
+|---|---|---|---|
+| T34 | **A lock screen tells a stranger** what someone paid or owes | Two fixed notices with no name, amount or number; the details are in the app after opening | Very low |
+| T35 | **Notices reach the wrong person**: a phone passed on, or another person signs in | One phone per session; signing out, staff ending sessions and the block forget the phone; the choice is per sign-in; a token moved to another session leaves the first | Low |
+| T36 | **A notice as a lure**: a tapped notice opens an address of someone's choosing | The app opens only Your account, from a fixed list, whatever the notice carries | Very low |
+| T37 | **Push keys stolen from the server** let someone send notices that look like ours | Keys only in the server's `.env`, one made for this job (SEC-3); the app trusts nothing in a notice except which screen to open | Medium if the server is taken; the keys can be withdrawn at Google and Apple |
+| T38 | **Marketing slipping in** through the notification path | Only two kinds exist in the server's code; any new kind is a contract change and a decision | Very low |
+
+| Threat | What the app does | Status |
+|---|---|---|
+| T36 | A tapped notice opens `/account` only when it says `screen: "account"`; anything else opens nothing | WIRED: `src/lib/pushApi.ts`, `__tests__/pushApi.test.ts` |
+| T35 | The choice is kept as a hash of the session; a new sign-in starts with notifications off | WIRED: `src/lib/phoneNotifications.ts`, `__tests__/phoneNotifications.test.ts` |
+| T34 | No permission is asked until the tap; the card says what will be sent | WIRED: `src/components/NotificationsCard.tsx`, `__tests__/NotificationsCard.test.tsx` |
+
 ## Refunds and disputes: who does what
 
 PLANNED, for the client to confirm.

@@ -25,6 +25,9 @@ node --test scripts/*.test.mjs && node scripts/check-docs.mjs
 | The session in secure storage, this device only | `__tests__/secureSession.test.ts` |
 | Documents: section 11's shape, money as text, and the link allow-list (look-alike hosts, other pages, user-info tricks) | `__tests__/documentsApi.test.ts` |
 | The documents list: statuses, Open and PDF, no link no button, empty, a 401 hands back to sign-in, server down | `__tests__/DocumentsList.test.tsx` |
+| Push: every status code of section 12, the token rule, a tapped notice opens Your account only | `__tests__/pushApi.test.ts` |
+| "Turn on notifications": nothing asked before the tap, per-sign-in choice, refused, not available, server off, 401, turning off | `__tests__/NotificationsCard.test.tsx` |
+| The phone's side: channel before asking, "current" never asks, a build without Firebase, the choice kept as a hash | `__tests__/phoneNotifications.test.ts` |
 
 ## On a phone, today, with Expo Go
 
@@ -79,10 +82,18 @@ internet only on Android, and set the plugin's backup rules (`fullBackupContent`
 session is not restored onto another phone. The iPhone project gained no Face ID permission text
 (`faceIDPermission: false`: the app never asks for Face ID).
 
+With `expo-notifications` added (decision 0010), a fourth run on 28 December 2026: the app's own Android manifest
+still asks for the internet only, removes vibration and start-at-boot, and points Firebase at the `service`
+channel and a monochrome icon. `POST_NOTIFICATIONS` comes from the library when the build merges it, with what
+Firebase Messaging adds; **the merged manifest was not seen** (no Android SDK here). The iPhone entitlements gained
+`aps-environment: production`; no background modes.
+
 ## Not testable here
 
 - The link opening the installed app (App Links, Universal Links). That needs a development build on a phone
   and the store fingerprints on the server (decision 0001).
 - The browser sheet itself, and coming back to the app on a real phone.
+- Any notification on a real phone: asking, the token, a notice arriving, a tap opening Your account. Needs a
+  build with the Firebase file and Apple key, which needs the owner's accounts (question 13).
 - Screen readers and very large text on a real phone. The tests check labels, roles and contrast only.
 - Peach Payments, even its sandbox: there is no account yet.

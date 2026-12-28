@@ -7,6 +7,9 @@ import type { RequestDeps } from "../components/RequestScreen";
 import { PHONE_HREF } from "../constants/company";
 import { config } from "./config";
 import type { DocumentsDeps } from "../components/DocumentsList";
+import type { NotificationsDeps } from "../components/NotificationsCard";
+import { phoneNotifications } from "./phoneNotifications";
+import { forgetDevice, registerDevice } from "./pushApi";
 import { readMe, requestCode, signIn, signOut } from "./accountApi";
 import { readDocuments } from "./documentsApi";
 import { submitEnquiry } from "./enquiryApi";
@@ -73,4 +76,15 @@ export const realAccountDeps: AccountDeps = {
 export const realDocumentsDeps: DocumentsDeps = {
   read: (token) => readDocuments(config.apiBase, token),
   open: (url) => void WebBrowser.openBrowserAsync(url).catch(() => undefined),
+};
+
+/** The real outside world for notifications (decision 0010). */
+export const realNotificationsDeps: NotificationsDeps = {
+  ask: phoneNotifications.ask,
+  current: phoneNotifications.current,
+  chosenFor: phoneNotifications.chosenFor,
+  remember: phoneNotifications.remember,
+  register: (session, platform, token) => registerDevice(config.apiBase, session, platform, token),
+  forget: (session) => forgetDevice(config.apiBase, session),
+  openSettings: () => void Linking.openSettings().catch(() => undefined),
 };

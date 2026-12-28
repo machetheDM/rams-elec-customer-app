@@ -46,6 +46,7 @@ Personal Information Act (POPIA).
 | Which version of the fee's wording you were shown, and when | To answer a question or dispute about the fee | With the payment record |
 | What you typed when you requested a call-out, and which consent wording you agreed to | To contact you about the request | **[client]** for requests that do not become work |
 | When you signed in to the app, and on which kind of phone (Android or iPhone) | To keep your account safe and let you see your documents | Sign-ins end after 30 days unused; the record of them **[client]** |
+| If you turn notifications on: your phone's notification address (a code Google or Apple gives it), and which notices we sent | To tell you when we receive your payment or your warranty letter is ready. Nothing else, never offers. Google or Apple delivers them | Until you sign out or turn them off; the record of notices, 30 days |
 
 Our systems also see your internet address when the app contacts them, to limit misuse. It is used for a few
 minutes and is not stored by the payment system.
