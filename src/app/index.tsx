@@ -1,21 +1,40 @@
+import { useRouter } from "expo-router";
 import { Linking, ScrollView, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { Body, Card, Heading, Logo, PhoneButton, styles as ui } from "../components/ui";
+import { Body, Button, Card, Heading, Logo, PhoneButton, styles as ui } from "../components/ui";
 import { colours } from "../constants/brand";
 import { AREAS, EMAIL, HOURS_LINES, PHONE_HREF, WHAT_WE_DO } from "../constants/company";
 import { SERVICES } from "../constants/services";
+import { demoEnabled } from "../demo/demoDeps";
 
 /**
  * Opening the app without a link. Version 1 only takes payments from a link, so this screen says
  * how to get one, and shows who the company is. No store badges, no prices, no promises.
  */
 export default function Home() {
+  const router = useRouter();
+  return <HomeScreen showDemo={demoEnabled(typeof __DEV__ !== "undefined" && __DEV__)} onDemo={() => router.push("/demo")} />;
+}
+
+/**
+ * `showDemo` is true only in development and Expo Go builds. A store build never shows the demo
+ * button, and its /demo address sends people home (src/app/demo.tsx).
+ */
+export function HomeScreen({ showDemo, onDemo }: { showDemo: boolean; onDemo: () => void }) {
   return (
     <SafeAreaView style={home.safe} edges={["top", "bottom"]}>
       <ScrollView contentContainerStyle={home.content}>
         <Logo />
         <Heading>Rams @Elec</Heading>
         <Body muted>{WHAT_WE_DO}</Body>
+
+        {showDemo ? (
+          <Card>
+            <Text style={[ui.body, ui.strong]}>Test build only</Text>
+            <Body muted>Try every payment screen with invented data. Nothing is charged or contacted.</Body>
+            <Button label="Try the demo" hint="Opens the demo payment screens" onPress={onDemo} testID="try-demo" />
+          </Card>
+        ) : null}
 
         <Card tone="gold">
           <Text style={[ui.body, ui.strong]} accessibilityRole="header">

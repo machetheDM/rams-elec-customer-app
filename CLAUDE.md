@@ -131,15 +131,14 @@ Decisions about this layout are in [0006](docs/decisions/0006-how-the-app-is-bui
 
 ## State, 28 December 2026
 
-Decisions 0001–0005 are accepted by the owner; 0006 is for review. **Phase 1, the server side, is built** in the
-Manager repository (private) with a fake gateway and is not deployed. **Phase 2, this app, is built** (Expo
-SDK 58, pull request #1): the link opens the payment screen, pays through the gateway's page, shows "paid" only
-from the server, and handles expired, cancelled, offline and server-down. Checked by tests, and against the real
-Manager API with its fake gateway (8 of 8). **Phase 3, store readiness, is prepared** on the branch after it: icons
-and splash from the real logo, dev-only demo screens for screenshots, listing text and privacy drafts, EAS build
-profiles and a release gate that refuses a store build until the people-only steps are done
-(`docs/store/release-checklist.md`). **Nothing has run on a phone, and no build has run**: that needs the
-owner's Expo account.
+Decisions 0001–0005 are accepted by the owner; 0006 is for review. **Phase 1, the server side, is merged** into the
+Manager repository's master (private), with a fake gateway, and is **not deployed**. **Phases 2 and 3 are merged**
+into `main` here (pull requests #1 and #2): the link opens the payment screen, pays through the gateway's page,
+shows "paid" only from the server, and handles expired, cancelled, offline and server-down; icons, splash, listing
+and privacy drafts, EAS profiles and a release gate that refuses a store build until the people-only steps are done
+(`docs/store/release-checklist.md`). Checked by tests, and against the real Manager API with its fake gateway
+(8 of 8). **Nothing has run on a phone, and no build has run**: a store build needs the owner's Expo account. The
+owner can try it in Expo Go now (`docs/testing.md`); test builds show a "Try the demo" button on the start screen.
 
 ## Still open
 
