@@ -1,8 +1,7 @@
 name: CI
 
 # Every job blocks. No secrets are used here, so a pull request from a fork can never reach one.
-# There is no lint, type-check, app test or dependency scan yet because there is no app;
-# scripts/check-docs.mjs fails the build if package.json arrives without them.
+# scripts/check-docs.mjs fails the build if the app job below loses lint, type-check, tests or audit.
 
 on:
   push:
@@ -39,3 +38,46 @@ jobs:
 
       - name: Documents
         run: node scripts/check-docs.mjs
+
+  app:
+    name: App (lint, types, tests, audit, bundle)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd # v5.0.1
+        with:
+          persist-credentials: false
+
+      # Pinned by commit (DSO-3). Expo SDK 58 needs Node 22.13 or later.
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version: "22.13"
+          cache: npm
+
+      # The lock file decides every version; ci refuses to start if package.json disagrees with it.
+      - run: npm ci --no-fund
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Type-check
+        run: npm run typecheck
+
+      - name: Tests
+        run: npm test
+
+      # What ships in the app: any advisory blocks (decision 0006). npm audit --omit=dev alone would
+      # count test tools that expo-router names as optional peers, so the script walks the lock file.
+      - name: Dependency audit (shipped)
+        run: node scripts/audit-shipped.mjs
+
+      # Test and lint tools: critical blocks. Their open high advisories are listed in decision 0006.
+      - name: Dependency audit (tools)
+        run: npm audit --audit-level=critical
+
+      # Proves both phones' JavaScript bundles build, as a release would, without an Expo account.
+      - name: Bundle for Android and iPhone
+        run: npx expo export --platform android --platform ios --output-dir dist
+        env:
+          EXPO_OFFLINE: "1"
+          EXPO_NO_TELEMETRY: "1"

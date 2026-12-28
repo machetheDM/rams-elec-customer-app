@@ -1,7 +1,7 @@
 # Security controls: the app and who is responsible
 
-**23 December 2026. No app code exists, so every app control is PLANNED.** When one is built, its status
-changes to WIRED and names the file that proves it (rule ALL-1).
+**28 December 2026. The app's controls are built and tested (Phase 2), not yet on a phone.** WIRED names the
+file that proves it (rule ALL-1). Nothing is released.
 
 ## The app against OWASP MASVS
 
@@ -9,14 +9,14 @@ Target: the L1 testing profile. Group names are from MASVS version 2.
 
 | Group | What this app will do | Status |
 |---|---|---|
-| **MASVS-STORAGE** | Stores no customer data. The token stays in memory. Nothing personal in logs, backups or crash reports | PLANNED |
-| **MASVS-CRYPTO** | No home-made cryptography and no keys. Uses the phone's own TLS | PLANNED |
-| **MASVS-AUTH** | No accounts in version 1. The link's token is the only credential, and it can only show or pay one request | PLANNED |
-| **MASVS-NETWORK** | HTTPS only; plain HTTP blocked on both systems. No certificate pinning: Cloudflare rotates certificates, and a stale pin would stop every payment | PLANNED |
-| **MASVS-PLATFORM** | Accepts only `/pay` on our own domain and checks the token's shape. The gateway opens in the system browser sheet, from a fixed list of hosts. No web views | PLANNED |
-| **MASVS-CODE** | Pinned dependencies with a lock file, blocking scans, checked input, current SDKs | PLANNED |
+| **MASVS-STORAGE** | Stores no customer data. The token stays in memory. Nothing personal in logs, backups or crash reports. No storage package is installed, and lint refuses `console` in the app | WIRED: `src/app/pay.tsx`, `eslint.config.js` |
+| **MASVS-CRYPTO** | No home-made cryptography and no keys. Uses the phone's own TLS. Idempotency keys come from the system's random UUID | WIRED: `src/lib/deps.ts` |
+| **MASVS-AUTH** | No accounts in version 1. The link's token is the only credential, can only show or pay one request, and is sent in a header, never in an address | WIRED: `src/lib/payApi.ts` |
+| **MASVS-NETWORK** | A release build talks only to the production API over https and ignores any override. Android's release manifest leaves plain HTTP off (Expo turns it on for debug builds only). iPhone refuses plain HTTP except to the local network, Expo's default, which the release never uses because its address is fixed. No certificate pinning: Cloudflare rotates certificates, and a stale pin would stop every payment | WIRED: `src/lib/config.ts` |
+| **MASVS-PLATFORM** | Android claims only `https://api.ramsatelec.co.za/pay`. The token's shape is checked before use. The gateway opens in the system browser sheet, from a fixed list of hosts. No web views (lint refuses the package) | WIRED: `app.json`, `src/lib/token.ts`, `src/lib/checkoutUrl.ts` |
+| **MASVS-CODE** | Lock file, `npm ci`, a blocking audit of shipped packages, lint and type-check with warnings failing, current SDK 58 | WIRED: `.github/workflows/ci.yml`, `scripts/audit-shipped.mjs` |
 | **MASVS-RESILIENCE** | **Left out on purpose.** The app holds no secret and cannot mark anything paid, so a tampered copy gains nothing | — |
-| **MASVS-PRIVACY** | No analytics, no advertising ID, no tracking, no contacts or location permission | PLANNED |
+| **MASVS-PRIVACY** | No analytics, no advertising ID, no tracking, no contacts or location permission. The generated Android manifest asks for the internet only; storage, overlay and vibration are removed | WIRED: `app.json`, `package.json` |
 
 ## Who looks after each layer (rule SEC-2)
 

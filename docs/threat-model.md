@@ -1,7 +1,8 @@
 # Threat model: paying the call-out fee
 
-**Version 1, 23 December 2026, written before any app code (rule ALL-2).** Every control below is
-**PLANNED**. Notes about the live system are kept in the private Manager repository. Review it when the gateway is chosen, before the first deploy,
+**Version 1, 23 December 2026, written before any app code (rule ALL-2); app side updated 28 December 2026.**
+The server's controls are built in the private Manager repository and not deployed; the app's are in
+"The app's part" below. Nothing is live. Notes about the live system are kept in the private Manager repository. Review it when the gateway is chosen, before the first deploy,
 and after any change to the contract.
 
 ## What we protect
@@ -57,6 +58,20 @@ person, limited by role.
 | T17 | **Payout account changed** at the gateway | Only the client holds that login, with two-factor. Changes alert the client's own email | Medium |
 | T18 | **Poisoned dependency** in the app | Lock file, few packages, dependency and secret scans that block (DSO-2), actions pinned by commit (DSO-3) | Medium |
 | T19 | **Refund fraud**: "I paid twice", or a refund to another account | Refund only through the gateway, to the original card or account, by one named person | Low |
+
+## The app's part (Phase 2, 28 December 2026)
+
+WIRED means built and tested here, not yet run on a phone (rule ALL-1).
+
+| Threat | What the app does | Status |
+|---|---|---|
+| T1 look-alike SMS | Any address other than `/pay` gets "This isn't one of our links … don't pay it". Every error screen shows the phone number from the app's own constants, never one from a server answer | WIRED: `src/app/+not-found.tsx`, `src/components/ui.tsx` |
+| T5 token leaks | The token goes in a header, is never logged (lint refuses `console`), and is never stored | WIRED: `src/lib/payApi.ts`, `eslint.config.js` |
+| T8 amount tampering | The app never sends an amount; it shows the server's string as it is | WIRED: `src/lib/payApi.ts`, `__tests__/payApi.test.ts` |
+| T9 fake success | "Paid" appears only from the server's `status: "paid"` with a time. Coming back from the gateway only starts a re-read; after 2 minutes the screen says not to pay again and to phone | WIRED: `src/components/PayScreen.tsx`, `__tests__/PayScreen.test.tsx` |
+| T11 paid twice | A warning, and a second press to confirm, before another try while a payment is being confirmed. One idempotency key per press, reused on a retry | WIRED: `src/components/PayScreen.tsx` |
+| A look-alike checkout page | The app opens only `https://secure.peachpayments.com` in a release, in the system browser sheet with its address bar | WIRED: `src/lib/checkoutUrl.ts` |
+| T18 poisoned dependency | Lock file, `npm ci`, a blocking audit of shipped packages, actions pinned by commit | WIRED: `.github/workflows/ci.yml`, `scripts/audit-shipped.mjs` |
 
 ## Refunds and disputes: who does what
 

@@ -3,14 +3,26 @@
 A customer who phones Rams @Elec for a repair gets a link by SMS, taps it, sees what the call-out fee covers,
 and pays. The office sees the payment without checking a bank statement.
 
-**Status, 23 December 2026.** The app itself is PLANNED: this repository holds decisions and security design.
-The server side is built and tested with a fake gateway, in a private repository. It is not deployed. Nothing
-here takes money.
+**Status, 28 December 2026.** The app is built and tested against the server with a fake gateway, and is on no
+phone or store yet. The server side is built in a private repository and is not deployed. Nothing here takes
+money.
+
+What the app does today (WIRED, tested in `__tests__/`):
+
+- The SMS link opens the payment screen, with the amount, what it is for and the client's terms.
+- Pay opens the gateway's own page in the phone's browser sheet. Card details never enter the app.
+- "Paid" shows only when the server says the gateway confirmed it.
+- An expired or cancelled link, no signal, or the server being down each give a plain message and the phone
+  number, and never a guess about the payment.
+
+Run it: `npm ci`, then `npm test`. A phone needs a development build (an Expo account); see
+[docs/testing.md](docs/testing.md).
 
 | Read | For |
 |---|---|
 | [docs/open-questions.md](docs/open-questions.md) | What was decided, and what is still open |
-| [docs/decisions/](docs/decisions/) | The five main choices, with the alternatives |
+| [docs/decisions/](docs/decisions/) | The six main choices, with the alternatives |
+| [docs/testing.md](docs/testing.md) | What is tested, how, and what cannot be tested yet |
 | [docs/threat-model.md](docs/threat-model.md) | Who would attack this, and the answer to each |
 | [docs/security-controls.md](docs/security-controls.md) | OWASP MASVS, and who is responsible for each layer |
 | [docs/popia-note.md](docs/popia-note.md) | Personal information |

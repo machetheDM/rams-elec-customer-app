@@ -83,24 +83,54 @@ Things that looked fine and were not. Add to it.
 | 2026-12-23 | In the Manager app, any payment on a proforma rejects the job's other proformas | A call-out fee needs its own proforma, and that rule needs an exception (decision 0004) |
 | 2026-12-23 | 546 unit tests passed on a webhook that would have refused every real notification: the web framework had already read the body | Test a webhook over real HTTP, with the content type the gateway really sends |
 | 2026-12-23 | A webhook that answers 404 when payments are "off" would lose money already in flight | The switch stops new payments, not confirmations |
+| 2026-12-28 | `npm audit --omit=dev` reported jest as shipped: `expo-router` lists the testing library as an optional peer | Audit what can ship by walking the lock file (`scripts/audit-shipped.mjs`), not by npm's dev flag |
+| 2026-12-28 | The React Native test preset replaces `fetch` with a stub, so a "live" test against a real API got `undefined` and read as "server down" | The live contract test talks HTTP itself and hands the app's functions a real `Response` |
+| 2026-12-28 | TypeScript 6 no longer loads `@types/*` by itself, so `tsc` passed on the app and failed on every test file | Two configs: `tsconfig.json` (app, no globals) and `tsconfig.test.json` (jest, node). `npm run typecheck` runs both |
+| 2026-12-28 | A second live run within minutes failed with 429 and looked like a broken app | The API's per-visitor checkout limit working. Fresh links, and a pause between runs (`docs/testing.md`) |
 
 ## Checks
 
 ```bash
+npm ci
+npm run lint                      # eslint, warnings fail
+npm run typecheck                 # the app, then the tests
+npm test                          # jest
+node scripts/audit-shipped.mjs    # any advisory in a package the app can ship fails
+npm audit --audit-level=critical  # the test and lint tools (decision 0006)
 node --test scripts/*.test.mjs
 node scripts/check-docs.mjs
 gitleaks git --no-banner --redact .
 ```
 
-CI (`.github/workflows/ci.yml`) runs the same three on every pull request and every `claude/` branch. There is no lint, type-check, app test
-or dependency scan yet, **because there is no app**. They arrive in the commit that adds `package.json`, and CI
-fails if `package.json` appears without them. No scheduled jobs without asking.
+CI (`.github/workflows/ci.yml`) runs all of these on every pull request and every `claude/` branch, plus
+`npx expo export` for both phones. `check-docs.mjs` fails if the app job loses lint, type-check, tests or audit.
+No scheduled jobs without asking.
 
-## State, 23 December 2026
+`npm run test:contract` runs the app's own code against a **local** Manager API with its fake gateway
+(`docs/testing.md`). It is skipped in CI and refuses any address not on this machine.
 
-Decisions 0001–0005 are accepted by the owner. **Phase 1, the server side, is built** in the Manager repository (private) with a
-fake gateway: contract version 1, endpoints, web page and staff screens. It is not deployed and has not been run against a real
-gateway. **No app code here yet.** Next is Phase 2: the Expo app, in this repository, against that contract.
+## How the app is laid out
+
+| Path | What |
+|---|---|
+| `src/app/pay.tsx` | The `/pay?token=` route. Checks the token's shape, then hands over to the screen |
+| `src/components/PayScreen.tsx` | Every state of a payment. Its outside world comes in as `PayDeps`, so tests drive it |
+| `src/lib/payApi.ts` | Contract sections 2 and 3. Anything outside the contract counts as "unavailable" |
+| `src/lib/poll.ts` | After the gateway: re-read every 3 s for 2 min. Only `status: "paid"` ends it as paid |
+| `src/lib/checkoutUrl.ts`, `src/lib/config.ts` | Which checkout pages may open; release vs development |
+| `src/constants/` | Company facts, services and brand, each naming its source in the website repository |
+| `src/app/index.tsx` | Opening the app without a link: how to get one, hours, services. No prices, no badges |
+
+Decisions about this layout are in [0006](docs/decisions/0006-how-the-app-is-built.md).
+
+## State, 28 December 2026
+
+Decisions 0001–0005 are accepted by the owner; 0006 is for review with Phase 2. **Phase 1, the server side,
+is built** in the Manager repository (private) with a fake gateway and is not deployed. **Phase 2, this app, is
+built** (Expo SDK 58) on a pull request: the link opens the payment screen, pays through the gateway's page,
+shows "paid" only from the server, and handles expired, cancelled, offline and server-down. Tested by unit and
+screen tests, and by `__tests__/contract.live.test.tsx` against the real Manager API with its fake gateway
+(8 of 8 on 28 December 2026). **Not yet run on a phone**, nor against Peach. Phase 3 (store readiness) is next.
 
 ## Still open
 
@@ -108,3 +138,6 @@ gateway. **No app code here yet.** Next is Phase 2: the Expo app, in this reposi
 - Production readiness: see the private notes. Nothing here can go live until that is settled.
 - Gateway: Peach recommended (0002). Items marked **(s)** there are search extracts, not read at the source.
 - CI first passed on GitHub on 23 December 2026. DSO-2: each scan must also be shown failing on a planted problem **on GitHub**. So far shown locally only.
+- On a phone: the link opening the app needs a development build (an Expo account) and the store fingerprints on the server (decision 0001). Screen readers and the largest text sizes are checked in tests only.
+- The icons and splash are still Expo's placeholders. Phase 3 replaces them from the logo.
+- Test-tool advisories (jsdom, parse5, glob, minimatch under jest) wait for `jest-expo` to move (decision 0006).
