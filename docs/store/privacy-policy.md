@@ -1,0 +1,62 @@
+# Privacy policy for the Rams @Elec app (DRAFT)
+
+**DRAFT for the owner and the client, 28 December 2026. Not legal advice.** Written from what the app's code
+does on this date (`src/`), and from [the POPIA note](../popia-note.md). The stores need it at a public https
+address; where it is published is the owner's choice, and `store/release-gate.json` holds that address. Items
+marked **[client]** need the client's answer before it is published.
+
+---
+
+**Rams @Elec (Pty) Ltd** ("we") makes this app so that customers can pay a call-out fee from a link we send by
+SMS. We are responsible for the personal information described here, under South Africa's Protection of
+Personal Information Act (POPIA).
+
+## What the app does with information
+
+- **On your phone, the app keeps nothing about you.** It has no account and no sign-in. The link's code is kept
+  in the phone's memory only while the payment screen is open.
+- **It asks for no permissions** other than the internet. No location, contacts, camera, photos or files.
+- **It has no advertising, analytics or tracking**, and no advertising identifier.
+- **When you open a payment link**, the app sends the link's code to our system and shows what our system
+  answers: our company name, the amount, what the fee is for, a reference such as PAY-2026-0001, how long the
+  link is valid, and what the fee covers. Our system does not send your name, phone number or address to the
+  app.
+- **When you press Pay**, the app tells our system which version of the fee's wording you were shown, and
+  opens the payment provider's own page in your phone's browser. If the payment provider needs an email
+  address for its receipt, the app asks for it and passes it to the provider through our system; **we do not
+  keep it.**
+- **Your card or bank details go only to the payment provider**, on its own page. They never pass through the
+  app or our systems.
+
+## What we keep, and why
+
+| Information | Why | How long |
+|---|---|---|
+| Your name and phone number, from when you phoned us | To send the payment link | **[client]** |
+| The fee, its reference, the date, and whether and when it was paid | Proof of payment and our accounts | **[client]**, at least as long as tax law requires |
+| Which version of the fee's wording you were shown, and when | To answer a question or dispute about the fee | With the payment record |
+
+Our systems also see your internet address when the app contacts them, to limit misuse. It is used for a few
+minutes and is not stored by the payment system.
+
+## Who else sees it
+
+- **The payment provider** (**[client]**: name once chosen; the planned provider is Peach Payments) processes
+  your payment under its own privacy policy.
+- **Our SMS provider** sends the link to your phone number.
+- **Our hosting providers** run our systems on our behalf.
+
+We do not sell personal information, and we do not use it for marketing through this app.
+
+## Your rights
+
+You can ask what we hold about you, ask us to correct it, or ask us to delete it, unless the law requires us
+to keep it (for example, payment records for tax). You can also complain to the Information Regulator of
+South Africa.
+
+Phone **+27 71 101 8493** or email **ramsatelec@gmail.com**.
+
+## Changes
+
+We will publish any change to this policy at the same address, with its date. **[client]**: the date this
+version takes effect.

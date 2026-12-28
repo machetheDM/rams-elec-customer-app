@@ -1,0 +1,16 @@
+node_modules/
+.expo/
+dist/
+*.log
+
+# Keys and local settings never belong here
+.env
+.env.*
+*.jks
+*.keystore
+*.p8
+*.p12
+*.mobileprovision
+credentials.json
+google-services.json
+GoogleService-Info.plist

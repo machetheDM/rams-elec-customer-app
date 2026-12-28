@@ -1,0 +1,23 @@
+# Google Play Data safety: DRAFT answers
+
+**DRAFT for the owner, 28 December 2026.** From the code on this date. Google's own help pages could not be
+read from this environment (support.google.com is blocked here), so **the category names and the exceptions
+below are not confirmed at the source**. The Play Console form explains each question as it asks it: check
+each answer there.
+
+## Proposed answers
+
+| Question | Answer | Why, in the code |
+|---|---|---|
+| Does the app collect or share any of the required user data types? | **Yes** | The payment record on our server (below) |
+| Is all user data encrypted in transit? | **Yes** | A release build talks only to `https://api.ramsatelec.co.za` (`src/lib/config.ts`) |
+| Do you provide a way for users to request that their data be deleted? | **Yes**: by phone or email (the privacy policy) | No account exists to delete in the app |
+| Financial info → **Purchase history** | **Collected**, not shared. Required. Purpose: **App functionality** | Our server records that the fee was paid |
+| Financial info → User payment info | **Not collected by us.** Card details are typed on the gateway's page | `src/lib/deps.ts` opens the gateway in the system browser |
+| Personal info → Email address | **Not collected today.** If a gateway that needs one is chosen, it is passed to the gateway, not kept by us: then check whether Google counts that as "shared" | `needsEmail` in contract section 2 |
+| Location, Contacts, Photos, Files, App activity, Device IDs, Crash logs | **Not collected** | The Android manifest asks for the internet only (checked with `npx expo prebuild`, `docs/testing.md`) |
+
+Shared with third parties: the payment itself is processed by the gateway, which the customer uses directly on
+its own page. **Owner to confirm** in the form whether Google counts that as sharing by the app.
+
+**Data is not used for advertising or marketing**, and the app has no third-party code that collects data.

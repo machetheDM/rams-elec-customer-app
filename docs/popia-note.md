@@ -1,0 +1,42 @@
+# Personal information in the payment app (POPIA)
+
+**DRAFT for the owner and the client, 23 December 2026. Not legal advice.** It describes the design. The
+store privacy forms and the public privacy policy will be written from the code once it exists.
+
+Rams @Elec (Pty) Ltd is the **responsible party**. The gateway, the SMS provider and the hosting companies
+handle information on its behalf or, for card details, under their own duties.
+
+| Information | Why | Where it is kept | Who sees it | How long |
+|---|---|---|---|---|
+| Name and phone number | To send the link. Already on file from the call | Manager database | Staff | **Client to decide** |
+| Fee, reference, date, payment status | Proof of payment, accounting | Manager database | Staff, the accountant | **Client to decide**; tax law sets a minimum |
+| Which terms were shown, and when | To answer a dispute | Manager database | Staff | With the payment |
+| Email typed on the payment screen, if the gateway needs one | The gateway's receipt | Passed to the gateway, **not kept by us** | The gateway | The gateway's policy |
+| Card or bank details | To pay | **Only at the gateway** | The gateway and banks | The gateway's policy |
+| Visitor's internet address | To limit abuse | Memory only, for minutes | Nobody | Not stored by the payment code |
+
+**On the phone:** nothing personal is saved. No analytics, tracking, location or contacts.
+
+**A customer who wants their information seen, corrected or removed** phones +27 71 101 8493 or writes to
+ramsatelec@gmail.com. Payment records the law requires must stay for as long as it says.
+
+## Service message or marketing?
+
+- **The payment link is a service message.** It goes to someone who phoned for work, about that work. It
+  contains the company, the amount and the link, and nothing else.
+- **"Get the app", "rate us", offers and news are marketing.** POPIA section 69 needs consent, or an existing
+  customer who was given the chance to refuse, and an opt-out in every message.
+- In the code these are separate paths. **Version 1 has no marketing path at all.** The words "Get the
+  app" may appear on the payment page, never in the SMS.
+
+The owner checks the SMS wording before it is used.
+
+## For the client's lawyer or accountant
+
+1. How long payment records and unanswered requests are kept.
+2. The fee wording: what it covers, when it is refunded, and whether it is credited to the job. **The app
+   cannot be released while this is empty.**
+3. The seven-day cooling-off right for electronic transactions (ECT Act, section 44) and its exception for
+   services begun with the customer's consent (section 42): does it apply to a call-out, and what should the page say?
+4. The supplier details the ECT Act (section 43) wants shown before payment.
+5. Whether the gateway stores data outside South Africa, and what that requires.

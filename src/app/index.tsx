@@ -1,0 +1,64 @@
+import { Linking, ScrollView, StyleSheet, Text, View } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
+import { Body, Card, Heading, Logo, PhoneButton, styles as ui } from "../components/ui";
+import { colours } from "../constants/brand";
+import { AREAS, EMAIL, HOURS_LINES, PHONE_HREF, WHAT_WE_DO } from "../constants/company";
+import { SERVICES } from "../constants/services";
+
+/**
+ * Opening the app without a link. Version 1 only takes payments from a link, so this screen says
+ * how to get one, and shows who the company is. No store badges, no prices, no promises.
+ */
+export default function Home() {
+  return (
+    <SafeAreaView style={home.safe} edges={["top", "bottom"]}>
+      <ScrollView contentContainerStyle={home.content}>
+        <Logo />
+        <Heading>Rams @Elec</Heading>
+        <Body muted>{WHAT_WE_DO}</Body>
+
+        <Card tone="gold">
+          <Text style={[ui.body, ui.strong]} accessibilityRole="header">
+            Paying a call-out fee
+          </Text>
+          <Body>
+            When you phone us for work, we send you a link by SMS. Tap it, and it opens here to show the amount and let you
+            pay.
+          </Body>
+          <Body muted>We never ask for card details by phone or SMS.</Body>
+        </Card>
+
+        <PhoneButton onPress={() => void Linking.openURL(PHONE_HREF).catch(() => undefined)} />
+        <Body muted>Email: {EMAIL}</Body>
+
+        <Card>
+          <Text style={[ui.body, ui.strong]} accessibilityRole="header">
+            Hours
+          </Text>
+          {HOURS_LINES.map((line) => (
+            <View key={line.days} style={ui.row}>
+              <Body>{line.days}</Body>
+              <Body muted>{line.time}</Body>
+            </View>
+          ))}
+          <Body muted>We work in {AREAS}.</Body>
+        </Card>
+
+        <Text style={[ui.body, ui.strong, ui.gold]} accessibilityRole="header">
+          What we do
+        </Text>
+        {SERVICES.map((s) => (
+          <Card key={s.id}>
+            <Text style={[ui.body, ui.strong]}>{s.title}</Text>
+            <Body muted>{s.summary}</Body>
+          </Card>
+        ))}
+      </ScrollView>
+    </SafeAreaView>
+  );
+}
+
+const home = StyleSheet.create({
+  safe: { flex: 1, backgroundColor: colours.ground },
+  content: { padding: 20, gap: 16, paddingBottom: 40 },
+});

@@ -1,0 +1,58 @@
+# Testing the app
+
+## Every change (CI runs the same)
+
+```bash
+npm ci
+npm run lint        # eslint, warnings fail
+npm run typecheck   # the app, then the tests
+npm test            # jest: the contract client, the screen's states, contrast
+npm audit --omit=dev --audit-level=low
+node --test scripts/*.test.mjs && node scripts/check-docs.mjs
+```
+
+| What | Where |
+|---|---|
+| Every status code of contract sections 2 and 3, and bodies that break it | `__tests__/payApi.test.ts` |
+| The payment screen: paid only from the server, both phones' ways back, 2-minute wait, 404, expired, cancelled, server down, 409, 502, 429, unsafe checkout address, idempotency keys, a second try | `__tests__/PayScreen.test.tsx` |
+| Token shape, money as text, the checkout allow-list, release vs development | `__tests__/lib.test.ts` |
+| Waiting for the server's word | `__tests__/poll.test.ts` |
+| Every text colour pair at 4.5:1 or more | `__tests__/contrast.test.ts` |
+
+## Against a real Manager API (by hand)
+
+`__tests__/contract.live.test.tsx` runs the app's own code against the Manager API in Development, with its
+fake gateway. It is skipped unless pointed at an address on this machine.
+
+1. In `rams-elec-manager-app`, start a throwaway PostgreSQL and the API in Development, as that repository's
+   own documentation describes.
+2. Make four payment links there (staff app, Swagger, or the staff endpoint) with invented data.
+3. Run, with the four tokens:
+
+```bash
+CONTRACT_API_BASE=http://127.0.0.1:5601 CONTRACT_TOKENS=t1,t2,t3,t4 npm run test:contract
+```
+
+It reads, starts a checkout, presses the fake gateway's buttons (paid, declined, R1 short), and checks the
+app's reading of each result. The last test renders the payment screen and pays end to end.
+
+The API limits how many checkouts one visitor may start in a while. Run it once with fresh links, and wait
+about ten minutes before a second run; otherwise the second run's checkouts are refused with 429, which is
+the API doing its job, not the app failing.
+
+## The generated native projects
+
+`npx expo prebuild` was run once in a scratch copy on 28 December 2026 (not committed; Expo generates them at
+build time). The Android manifest asked for the internet only once vibration was blocked, claimed
+`https://api.ramsatelec.co.za/pay` with `autoVerify`, and allowed plain HTTP in debug builds only. The iPhone
+project had the `applinks:api.ramsatelec.co.za` entitlement and refused arbitrary plain HTTP. After Phase 3's
+icons, a second run produced the splash logo for each Android density on the `#12131B` ground, and an opaque
+1024 × 1024 iPhone icon (Apple refuses icons with transparency).
+
+## Not testable here
+
+- The link opening the installed app (App Links, Universal Links). That needs a development build on a phone
+  and the store fingerprints on the server (decision 0001).
+- The browser sheet itself, and coming back to the app on a real phone.
+- Screen readers and very large text on a real phone. The tests check labels, roles and contrast only.
+- Peach Payments, even its sandbox: there is no account yet.
