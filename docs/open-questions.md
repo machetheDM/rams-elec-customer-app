@@ -13,6 +13,13 @@ Asked at the end of Phase 0, 23 December 2026. Write each answer and its date he
 | 7 | **App Review:** how do Apple's reviewers try a payment when the app only works from a real link? | A small real request that staff cancel after review, or a video. Never a card in the notes ([release checklist](store/release-checklist.md)) | |
 | 8 | **Privacy policy:** where is it published? | On the company website, once its public pull requests are merged | |
 
+## The later features (asked 28 December 2026)
+
+| # | Question | Recommendation | Answer |
+|---|---|---|---|
+| 9 | **Bot check for "Request a call-out":** the app cannot show Turnstile. If Turnstile goes on, app requests are refused | Leave Turnstile off until spam is seen, then Play Integrity and App Attest ([0007](decisions/0007-request-a-call-out.md)) | |
+| 10 | **Consent wording** for "Request a call-out" | The website form's wording, checked by the owner (`src/constants/enquiry.ts`) | |
+
 ## Store accounts: what is known
 
 - **Apple:** 99 USD a year. An organisation needs a D-U-N-S number, a work email on its own domain and a

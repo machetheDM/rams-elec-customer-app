@@ -13,6 +13,7 @@ import { fireEvent, render, screen } from "@testing-library/react-native";
 import { PayScreen, type PayDeps } from "../src/components/PayScreen";
 import { isAllowedCheckoutUrl } from "../src/lib/checkoutUrl";
 import { resolveConfig } from "../src/lib/config";
+import { submitEnquiry, toBody } from "../src/lib/enquiryApi";
 import { readRequest, startCheckout } from "../src/lib/payApi";
 import { pollUntilSettled } from "../src/lib/poll";
 import { request as httpRequest } from "node:http";
@@ -21,6 +22,8 @@ const BASE = process.env.CONTRACT_API_BASE ?? "";
 const TOKENS = (process.env.CONTRACT_TOKENS ?? "").split(",").filter(Boolean);
 const local = /^http:\/\/(127\.0\.0\.1|localhost):\d+$/.test(BASE);
 const run = local && TOKENS.length >= 4 ? describe : describe.skip;
+/** "Request a call-out" needs no links, only a local API with enquiries switched on (it is, in Development). */
+const runLocal = local ? describe : describe.skip;
 
 const dev = resolveConfig(true, BASE);
 const release = resolveConfig(false, undefined);
@@ -175,3 +178,32 @@ if (!local || TOKENS.length < 4) {
     expect(local && TOKENS.length >= 4).toBe(false);
   });
 }
+
+runLocal("Request a call-out against the real Manager API (website.md 1.1)", () => {
+  jest.setTimeout(30_000);
+  // Invented details only.
+  const draft = {
+    name: "Test Customer",
+    phone: "+27 00 000 0102",
+    email: "",
+    area: "Sample Street, Polokwane",
+    serviceType: "cold_room" as const,
+    message: "The cold room will not go below eight degrees.",
+    preferredContact: "phone" as const,
+    consent: true,
+  };
+
+  it("is stored once: a retry with the same key gets the same reference", async () => {
+    const body = toBody(draft, key(), "app-2026-12-28");
+    const first = await submitEnquiry(BASE, body, liveFetch);
+    const again = await submitEnquiry(BASE, body, liveFetch);
+    expect(first.kind).toBe("sent");
+    expect(again).toEqual(first);
+  });
+
+  it("the server's 400 comes back by field, in words the app can show", async () => {
+    const r = await submitEnquiry(BASE, { ...toBody(draft, key(), "app-2026-12-28"), phone: "12" }, liveFetch);
+    expect(r.kind).toBe("invalid");
+    if (r.kind === "invalid") expect(r.errors.phone?.[0]).toMatch(/phone number/);
+  });
+});

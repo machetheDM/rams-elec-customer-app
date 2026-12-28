@@ -18,6 +18,8 @@ node --test scripts/*.test.mjs && node scripts/check-docs.mjs
 | Token shape, money as text, the checkout allow-list, release vs development | `__tests__/lib.test.ts` |
 | Waiting for the server's word | `__tests__/poll.test.ts` |
 | Every text colour pair at 4.5:1 or more | `__tests__/contrast.test.ts` |
+| "Request a call-out": the form's rules, every status code of the enquiry contract 1.1, the body sent | `__tests__/enquiryApi.test.ts` |
+| The request screen: every problem at once, the server's 400 beside its field, no answer never read as sent, one key per form | `__tests__/RequestScreen.test.tsx` |
 
 ## On a phone, today, with Expo Go
 
@@ -42,6 +44,10 @@ CONTRACT_API_BASE=http://127.0.0.1:5601 CONTRACT_TOKENS=t1,t2,t3,t4 npm run test
 
 It reads, starts a checkout, presses the fake gateway's buttons (paid, declined, R1 short), and checks the
 app's reading of each result. The last test renders the payment screen and pays end to end.
+
+"Request a call-out" needs no links: with `CONTRACT_API_BASE` alone, it sends a request twice with one key and
+expects the same answer, and checks a 400 by field. Five requests per visitor per 10 minutes are allowed, so
+leave ten minutes between runs.
 
 The API limits how many checkouts one visitor may start in a while. Run it once with fresh links, and wait
 about ten minutes before a second run; otherwise the second run's checkouts are refused with 429, which is

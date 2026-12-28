@@ -8,12 +8,13 @@ marked **[client]** need the client's answer before it is published.
 ---
 
 **Rams @Elec (Pty) Ltd** ("we") makes this app so that customers can pay a call-out fee from a link we send by
-SMS. We are responsible for the personal information described here, under South Africa's Protection of
+SMS, and ask us for a call-out. We are responsible for the personal information described here, under South Africa's Protection of
 Personal Information Act (POPIA).
 
 ## What the app does with information
 
-- **On your phone, the app keeps nothing about you.** It has no account and no sign-in. The link's code is kept
+- **On your phone, the app keeps nothing about you.** It has no account and no sign-in. What you type into the
+  call-out form is forgotten when you leave the screen. The link's code is kept
   in the phone's memory only while the payment screen is open.
 - **It asks for no permissions** other than the internet. No location, contacts, camera, photos or files.
 - **It has no advertising, analytics or tracking**, and no advertising identifier.
@@ -25,6 +26,9 @@ Personal Information Act (POPIA).
   opens the payment provider's own page in your phone's browser. If the payment provider needs an email
   address for its receipt, the app asks for it and passes it to the provider through our system; **we do not
   keep it.**
+- **When you request a call-out**, the app sends what you type in the form to our system: your name, phone
+  number, email address if you give one, suburb or town, the kind of work, what is wrong, how you would like us
+  to reply, and that you agreed to us using these details to answer you. The app does not keep a copy.
 - **Your card or bank details go only to the payment provider**, on its own page. They never pass through the
   app or our systems.
 
@@ -35,6 +39,7 @@ Personal Information Act (POPIA).
 | Your name and phone number, from when you phoned us | To send the payment link | **[client]** |
 | The fee, its reference, the date, and whether and when it was paid | Proof of payment and our accounts | **[client]**, at least as long as tax law requires |
 | Which version of the fee's wording you were shown, and when | To answer a question or dispute about the fee | With the payment record |
+| What you typed when you requested a call-out, and which consent wording you agreed to | To contact you about the request | **[client]** for requests that do not become work |
 
 Our systems also see your internet address when the app contacts them, to limit misuse. It is used for a few
 minutes and is not stored by the payment system.

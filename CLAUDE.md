@@ -6,8 +6,9 @@ survives between sessions. If something here is stale, fix it; do not append a c
 ## What this is
 
 A phone app for customers of Rams @Elec (Pty) Ltd, a real electrical and refrigeration company in Gauteng and
-Limpopo. **Version 1 does one thing: pay the call-out fee from a link sent by SMS.** Accounts, job tracking, chat
-and notifications are later phases. Propose them; do not build them unasked.
+Limpopo. **Version 1 pays the call-out fee from a link sent by SMS.** On 28 December 2026 the owner asked for the
+later features, each its own pull request: **Request a call-out** (decision 0007), customer accounts with an SMS
+code, the customer's documents, and push notifications. Anything beyond those: propose it, do not build it unasked.
 
 Two audiences: the company decides **what** is built; recruiters influence **how** (evidence over claims). When
 they conflict, the company wins, and we write that down.
@@ -88,6 +89,8 @@ Things that looked fine and were not. Add to it.
 | 2026-12-28 | TypeScript 6 no longer loads `@types/*` by itself, so `tsc` passed on the app and failed on every test file | Two configs: `tsconfig.json` (app, no globals) and `tsconfig.test.json` (jest, node). `npm run typecheck` runs both |
 | 2026-12-28 | On GitHub, the first test of `PayScreen.test.tsx` once hit jest's 5-second limit: three screen-rendering files start together, and each file's first render pays the cold start (9.7 s for the file that run, 7.5 s the next; about 1 s here) | `testTimeout` is 20 s in `package.json`. The tests wait on no network, so a slow first render is the only cost |
 | 2026-12-28 | A second live run within minutes failed with 429 and looked like a broken app | The API's per-visitor checkout limit working. Fresh links, and a pause between runs (`docs/testing.md`) |
+| 2026-12-28 | The live test of "Request a call-out" found a retry's 200 reading back a different `receivedAt` from the 201 (seventh decimal): PostgreSQL keeps microseconds | Fixed in the Manager API. Only a test against the real database could see it; the app's own tests use answers we wrote |
+| 2026-12-28 | Call-out requests allow five per visitor per 10 minutes, so a second live run soon after the first gets 429 | Same as the payment limit above: wait between runs |
 
 ## Checks
 
@@ -123,7 +126,9 @@ rules, and that the release gate refuses an unready store build.
 | `src/lib/poll.ts` | After the gateway: re-read every 3 s for 2 min. Only `status: "paid"` ends it as paid |
 | `src/lib/checkoutUrl.ts`, `src/lib/config.ts` | Which checkout pages may open; release vs development |
 | `src/constants/` | Company facts, services and brand, each naming its source in the website repository |
-| `src/app/index.tsx` | Opening the app without a link: how to get one, hours, services. No prices, no badges |
+| `src/app/index.tsx` | Opening the app without a link: how to get one, "Request a call-out", hours, services. No prices, no badges |
+| `src/app/request.tsx`, `src/components/RequestScreen.tsx` | "Request a call-out" (decision 0007): the website's enquiry form, natively. Nothing typed is saved |
+| `src/lib/enquiryApi.ts`, `src/constants/enquiry.ts` | The website enquiry contract, version 1.1, with `source: "app"`; the form's words and consent version |
 | `src/app/demo.tsx`, `src/demo/` | Invented-data screens for store screenshots. **Development builds only**; a release redirects home |
 | `store/` | Listing text and the release gate's answers. Not secret; the owner fills them in |
 | `eas.json`, `scripts/release-gate.mjs` | Build profiles; a production build is refused until `store/release-gate.json` holds |
@@ -141,9 +146,15 @@ and privacy drafts, EAS profiles and a release gate that refuses a store build u
 (8 of 8). **Nothing has run on a phone, and no build has run**: a store build needs the owner's Expo account. The
 owner can try it in Expo Go now (`docs/testing.md`); test builds show a "Try the demo" button on the start screen.
 
+## The later features, 28 December 2026
+
+- **Request a call-out: built.** Manager pull request #10 (website contract 1.1, `source`) and this repository's
+  pull request. Not deployed. Checked by tests and live against a local Manager API.
+
 ## Still open
 
 - From the client: the gateway account, the fee's wording and the largest amount, and the store accounts (`docs/open-questions.md`).
+- From the owner: the bot check for "Request a call-out" once Turnstile goes on, and its consent wording (questions 9 and 10).
 - Production readiness: see the private notes. Nothing here can go live until that is settled.
 - Gateway: Peach recommended (0002). Items marked **(s)** there are search extracts, not read at the source.
 - CI first passed on GitHub on 23 December 2026. DSO-2: each scan must also be shown failing on a planted problem **on GitHub**. So far shown locally only.
