@@ -10,6 +10,8 @@ Asked at the end of Phase 0, 23 December 2026. Write each answer and its date he
 | 4 | **Store accounts:** will the company own them? Does it have a D-U-N-S number? | Yes, the company. Apply for the number now | |
 | 5 | **Stack:** Expo? | Yes ([0003](decisions/0003-app-stack.md)) | **Yes.** Owner, 23 December 2026 |
 | 6 | **Production:** is the hosting ready to take payments? | Settle it before any release. Details are in the private Manager repository | |
+| 7 | **App Review:** how do Apple's reviewers try a payment when the app only works from a real link? | A small real request that staff cancel after review, or a video. Never a card in the notes ([release checklist](store/release-checklist.md)) | |
+| 8 | **Privacy policy:** where is it published? | On the company website, once its public pull requests are merged | |
 
 ## Store accounts: what is known
 

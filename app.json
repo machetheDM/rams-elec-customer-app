@@ -15,7 +15,8 @@
       ],
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false
-      }
+      },
+      "buildNumber": "1"
     },
     "android": {
       "package": "za.co.ramsatelec.customer",
@@ -49,15 +50,28 @@
             "DEFAULT"
           ]
         }
-      ]
+      ],
+      "versionCode": 1
     },
     "plugins": [
       "expo-router",
       "expo-web-browser",
-      "expo-font"
+      "expo-font",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 220,
+          "resizeMode": "contain",
+          "backgroundColor": "#12131B"
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": false
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
     }
   }
 }

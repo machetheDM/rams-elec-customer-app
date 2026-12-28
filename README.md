@@ -15,6 +15,9 @@ What the app does today (WIRED, tested in `__tests__/`):
 - An expired or cancelled link, no signal, or the server being down each give a plain message and the phone
   number, and never a guess about the payment.
 
+Getting it into the stores is prepared but needs the company's accounts: see
+[docs/store/release-checklist.md](docs/store/release-checklist.md).
+
 Run it: `npm ci`, then `npm test`. A phone needs a development build (an Expo account); see
 [docs/testing.md](docs/testing.md).
 

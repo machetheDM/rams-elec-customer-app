@@ -11,7 +11,8 @@
     "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.test.json",
     "test": "jest --ci",
     "audit": "node scripts/audit-shipped.mjs && npm audit --audit-level=critical",
-    "test:contract": "jest --ci __tests__/contract.live.test.tsx"
+    "test:contract": "jest --ci __tests__/contract.live.test.tsx",
+    "eas-build-pre-install": "node scripts/release-gate.mjs"
   },
   "dependencies": {
     "@expo-google-fonts/archivo": "^0.4.2",
@@ -22,6 +23,7 @@
     "expo-font": "~58.0.12",
     "expo-linking": "~58.0.18",
     "expo-router": "~58.1.2",
+    "expo-splash-screen": "~58.0.16",
     "expo-status-bar": "~58.0.6",
     "expo-web-browser": "~58.1.0",
     "react": "19.3.0",
