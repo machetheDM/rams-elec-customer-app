@@ -6,7 +6,9 @@ import type { PayDeps } from "../components/PayScreen";
 import type { RequestDeps } from "../components/RequestScreen";
 import { PHONE_HREF } from "../constants/company";
 import { config } from "./config";
+import type { DocumentsDeps } from "../components/DocumentsList";
 import { readMe, requestCode, signIn, signOut } from "./accountApi";
+import { readDocuments } from "./documentsApi";
 import { submitEnquiry } from "./enquiryApi";
 import { secureSession } from "./secureSession";
 import { readRequest, startCheckout } from "./payApi";
@@ -65,4 +67,10 @@ export const realAccountDeps: AccountDeps = {
   signOut: (token) => signOut(config.apiBase, token),
   openPhone: () => void Linking.openURL(PHONE_HREF).catch(() => undefined),
   now: () => Date.now(),
+};
+
+/** The real outside world for the documents list (decision 0009). Pages open in the system browser sheet. */
+export const realDocumentsDeps: DocumentsDeps = {
+  read: (token) => readDocuments(config.apiBase, token),
+  open: (url) => void WebBrowser.openBrowserAsync(url).catch(() => undefined),
 };
